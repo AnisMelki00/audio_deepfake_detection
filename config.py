@@ -3,10 +3,10 @@ import glob
 import os
 
 # ---------- 1. Détection de l'environnement ----------
-ON_KAGGLE = os.path.exists("/kaggle/input")
+# ---------- 1. Détection de l'environnement ----------
+# KAGGLE_KERNEL_RUN_TYPE n'existe que dans les notebooks Kaggle
+ON_KAGGLE = "KAGGLE_KERNEL_RUN_TYPE" in os.environ
 ENV = "kaggle" if ON_KAGGLE else "colab"
-
-
 # ---------- 2. Trouver la racine LA automatiquement ----------
 def find_la_root(search_dir):
     hits = glob.glob(f"{search_dir}/**/ASVspoof2019.LA.cm.train.trn.txt", recursive=True)
