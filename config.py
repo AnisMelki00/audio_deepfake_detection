@@ -10,15 +10,17 @@ ENV = "kaggle" if ON_KAGGLE else "colab"
 
 # ---------- 2. Recherche automatique des datasets ----------
 def find_parent(search_dir, filename, levels):
-    """Cherche `filename` sous search_dir et remonte de `levels` dossiers."""
-    hits = [h for h in glob.glob(f"{search_dir}/**/{filename}", recursive=True)
-            if "__MACOSX" not in h]
-    if not hits:
-        return None
-    path = hits[0]
-    for _ in range(levels):
-        path = os.path.dirname(path)
-    return path
+    """Cherche `filename` sous search_dir (sans entrer dans les dossiers audio)
+    et remonte de `levels` dossiers."""
+    SKIP = {"flac", "audio", "__MACOSX"}          # dossiers énormes ou inutiles
+    for root, dirs, files in os.walk(search_dir):
+        dirs[:] = [d for d in dirs if d not in SKIP]   # on n'y descend pas
+        if filename in files:
+            path = os.path.join(root, filename)
+            for _ in range(levels):
+                path = os.path.dirname(path)
+            return path
+    return None
 
 
 if ON_KAGGLE:
