@@ -15,9 +15,9 @@ from math import gcd
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import resample_poly
 
 from config import ESC50_ROOT, NOISE_DIR, SR
+import torch, torchaudio.functional as AF
 
 ESC50_URL = "https://github.com/karolpiczak/ESC-50/archive/master.zip"
 
@@ -44,14 +44,13 @@ def get_esc50():
     return os.path.join(work, "ESC-50-master")
 
 
+
 def to_mono_16k(path):
     x, sr = sf.read(path, dtype="float32", always_2d=True)
-    x = x.mean(axis=1)
+    x = torch.from_numpy(x.mean(axis=1))
     if sr != SR:
-        g = gcd(sr, SR)
-        x = resample_poly(x, SR // g, sr // g).astype(np.float32)
-    return x
-
+        x = AF.resample(x, orig_freq=sr, new_freq=SR)
+    return x.numpy()
 
 def main():
     esc50 = get_esc50()
