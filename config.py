@@ -3,27 +3,37 @@ import glob
 import os
 
 # ---------- 1. Détection de l'environnement ----------
-# ---------- 1. Détection de l'environnement ----------
 # KAGGLE_KERNEL_RUN_TYPE n'existe que dans les notebooks Kaggle
 ON_KAGGLE = "KAGGLE_KERNEL_RUN_TYPE" in os.environ
 ENV = "kaggle" if ON_KAGGLE else "colab"
-# ---------- 2. Trouver la racine LA automatiquement ----------
-def find_la_root(search_dir):
-    hits = glob.glob(f"{search_dir}/**/ASVspoof2019.LA.cm.train.trn.txt", recursive=True)
+
+
+# ---------- 2. Recherche automatique des datasets ----------
+def find_parent(search_dir, filename, levels):
+    """Cherche `filename` sous search_dir et remonte de `levels` dossiers."""
+    hits = [h for h in glob.glob(f"{search_dir}/**/{filename}", recursive=True)
+            if "__MACOSX" not in h]
     if not hits:
         return None
-    proto_dir = os.path.dirname(hits[0])     # .../ASVspoof2019_LA_cm_protocols
-    return os.path.dirname(proto_dir)        # .../LA
+    path = hits[0]
+    for _ in range(levels):
+        path = os.path.dirname(path)
+    return path
 
 
 if ON_KAGGLE:
-    LA_ROOT = find_la_root("/kaggle/input")
-    OUT_DIR = "/kaggle/working/outputs"      # checkpoints, scores, embeddings
-    NOISE_DIR = "/kaggle/working/noises"     # bruits organisés (étape suivante)
+    SEARCH_DIR = "/kaggle/input"
+    OUT_DIR = "/kaggle/working/outputs"     # checkpoints, scores, embeddings
+    NOISE_DIR = "/kaggle/working/noises"    # bruits convertis en 16 kHz
 else:
-    LA_ROOT = find_la_root("/content/LA_sample")   # petit échantillon pour tester
+    SEARCH_DIR = "/content"
     OUT_DIR = "/content/outputs"
     NOISE_DIR = "/content/noises"
+
+# .../LA/ASVspoof2019_LA_cm_protocols/<fichier>  -> remonter 2 fois = LA
+LA_ROOT = find_parent(SEARCH_DIR, "ASVspoof2019.LA.cm.train.trn.txt", 2)
+# .../ESC-50-master/meta/esc50.csv             -> remonter 2 fois = ESC-50-master
+ESC50_ROOT = find_parent(SEARCH_DIR, "esc50.csv", 2)
 
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -46,10 +56,14 @@ SEED = 1234
 if __name__ == "__main__":
     print("Environnement :", ENV)
     print("LA_ROOT       :", LA_ROOT)
+    print("ESC50_ROOT    :", ESC50_ROOT)
+    print("NOISE_DIR     :", NOISE_DIR)
     if LA_ROOT is None:
-        print("⚠ Données introuvables (normal sur Colab tant qu'il n'y a pas d'échantillon)")
+        print("⚠ ASVspoof introuvable")
     else:
         for s in ["train", "dev", "eval"]:
             ok_p = os.path.exists(PROTOCOLS[s])
             n = len(os.listdir(AUDIO_DIRS[s])) if os.path.exists(AUDIO_DIRS[s]) else 0
             print(f"{s:5s} | protocole {'OK' if ok_p else 'MANQUANT'} | {n} fichiers audio")
+    if ESC50_ROOT is None:
+        print("⚠ ESC-50 introuvable (prepare_noises.py le téléchargera)")
