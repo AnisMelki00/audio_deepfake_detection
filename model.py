@@ -5,7 +5,7 @@ Sortie : logits (B, 2)  [+ embedding (B, hidden) si return_emb=True]
 """
 import torch
 import torch.nn as nn
-from transformers import AutoFeatureExtractor, AutoModelForAudioClassification
+from transformers import  AutoModelForAudioClassification
 
 from config import LABEL2ID, MAX_LEN, SR, SSL_MODEL
 
@@ -13,10 +13,7 @@ from config import LABEL2ID, MAX_LEN, SR, SSL_MODEL
 class SpoofDetector(nn.Module):
     def __init__(self, ssl_name=SSL_MODEL, freeze_ssl=False, weighted_layers=False):
         super().__init__()
-        # 1. Réglages de préparation de l'audio propres à ce modèle
-        self.fe = AutoFeatureExtractor.from_pretrained(ssl_name)
-        assert self.fe.sampling_rate == SR, f"le modèle attend {self.fe.sampling_rate} Hz"
-
+      
         # 2. wav2vec + projection + moyenne sur le temps + classifieur
         self.net = AutoModelForAudioClassification.from_pretrained(
             ssl_name,
@@ -29,10 +26,9 @@ class SpoofDetector(nn.Module):
         if freeze_ssl:
             self.net.freeze_base_model()              # option : tout geler sauf la tête
 
+    @staticmethod
     def normalize(self, x):
         """Même normalisation que le feature extractor, mais en torch (sur GPU)."""
-        if not self.fe.do_normalize:
-            return x
         mean = x.mean(dim=1, keepdim=True)
         var = x.var(dim=1, keepdim=True, unbiased=False)
         return (x - mean) / torch.sqrt(var + 1e-7)
