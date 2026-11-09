@@ -1,8 +1,6 @@
-"""Configuration centrale du projet : chemins + paramètres."""
-import glob
+"""config.py : configuration centrale du projet (chemins + paramètres)."""
 import os
-
-# ---------- 1. Détection de l'environnement ----------
+# ---------- 1. Environnement ----------
 # KAGGLE_KERNEL_RUN_TYPE n'existe que dans les notebooks Kaggle
 ON_KAGGLE = "KAGGLE_KERNEL_RUN_TYPE" in os.environ
 ENV = "kaggle" if ON_KAGGLE else "colab"
@@ -12,9 +10,9 @@ ENV = "kaggle" if ON_KAGGLE else "colab"
 def find_parent(search_dir, filename, levels):
     """Cherche `filename` sous search_dir (sans entrer dans les dossiers audio)
     et remonte de `levels` dossiers."""
-    SKIP = {"flac", "audio", "__MACOSX"}          # dossiers énormes ou inutiles
+    skip = {"flac", "audio", "__MACOSX"}
     for root, dirs, files in os.walk(search_dir):
-        dirs[:] = [d for d in dirs if d not in SKIP]   # on n'y descend pas
+        dirs[:] = [d for d in dirs if d not in skip]
         if filename in files:
             path = os.path.join(root, filename)
             for _ in range(levels):
@@ -32,9 +30,9 @@ else:
     OUT_DIR = "/content/outputs"
     NOISE_DIR = "/content/noises"
 
-# .../LA/ASVspoof2019_LA_cm_protocols/<fichier>  -> remonter 2 fois = LA
+# .../LA/ASVspoof2019_LA_cm_protocols/<fichier> -> remonter 2 fois = LA
 LA_ROOT = find_parent(SEARCH_DIR, "ASVspoof2019.LA.cm.train.trn.txt", 2)
-# .../ESC-50-master/meta/esc50.csv             -> remonter 2 fois = ESC-50-master
+# .../ESC-50-master/meta/esc50.csv            -> remonter 2 fois = ESC-50-master
 ESC50_ROOT = find_parent(SEARCH_DIR, "esc50.csv", 2)
 
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -53,13 +51,19 @@ SR = 16000          # fréquence d'échantillonnage
 MAX_LEN = 64600     # ~4 s : longueur fixe des exemples
 SEED = 1234
 
+# ---------- 5. Labels et sous-ensembles ----------
+LABEL2ID = {"bonafide": 0, "spoof": 1}
+TRAIN_SPOOF_PER_ATTACK = 1000   # spoof gardés par attaque dans le train
+DEV_SPOOF_PER_ATTACK = 500      # spoof gardés par attaque dans le dev
 
-# ---------- 5. Vérification ----------
+
+# ---------- 6. Vérification (seulement avec "python config.py") ----------
 if __name__ == "__main__":
     print("Environnement :", ENV)
     print("LA_ROOT       :", LA_ROOT)
     print("ESC50_ROOT    :", ESC50_ROOT)
     print("NOISE_DIR     :", NOISE_DIR)
+    print("OUT_DIR       :", OUT_DIR)
     if LA_ROOT is None:
         print("⚠ ASVspoof introuvable")
     else:
