@@ -48,7 +48,7 @@ AUDIO_DIRS = {s: f"{LA_ROOT}/ASVspoof2019_LA_{s}/flac" for s in ["train", "dev",
 
 # ---------- 4. Paramètres audio ----------
 SR = 16000          # fréquence d'échantillonnage
-MAX_LEN = 64600     # ~4 s : longueur fixe des exemples
+MAX_LEN = 64000     # ~4 s : longueur fixe des exemples
 SEED = 1234
 
 # ---------- 5. Labels et sous-ensembles ----------
