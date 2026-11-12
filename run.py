@@ -6,7 +6,7 @@ import torch
 import config as C
 from data import get_loaders
 from model import SpoofDetector, count_params
-from train import Trainer, set_seed, #apply_lora
+from train import Trainer, set_seed #apply_lora
 import random, numpy as np, torch
 from IPython.display import Audio, display
 from config import NOISE_DIR, SR
