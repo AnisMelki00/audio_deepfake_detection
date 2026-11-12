@@ -13,7 +13,7 @@ from config import NOISE_DIR, SR
 from data import get_loaders, BackgroundNoise, power
 
 
-DRY_RUN = False                      # True = test rapide
+DRY_RUN = True                      # True = test rapide
 #USE_LORA = C.USE_LORA                # False pour la baseline
 
 os.makedirs(C.OUT_DIR, exist_ok=True)
@@ -36,7 +36,7 @@ total, trainable = count_params(model)
 print(f"paramètres : {total/1e6:.1f} M | entraînables : {trainable/1e6:.1f} M")
 
 # 3. Entraînement
-trainer = Trainer(model, train_loader, dev_clean, dev_noisy, device,
+trainer = Trainer(model, train_loader, dev_clean_loader, dev_noisy_loader, device,
                   max_train_steps=20 if DRY_RUN else None,
                   max_val_batches=5 if DRY_RUN else None,
                   use_lora=USE_LORA)
