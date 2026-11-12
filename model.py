@@ -13,7 +13,7 @@ from config import LABEL2ID, MAX_LEN, SR, SSL_MODEL
 class SpoofDetector(nn.Module):
     def __init__(self, ssl_name=SSL_MODEL, freeze_ssl=False, weighted_layers=False):
         super().__init__()
-      
+
         # 2. wav2vec + projection + moyenne sur le temps + classifieur
         self.net = AutoModelForAudioClassification.from_pretrained(
             ssl_name,
