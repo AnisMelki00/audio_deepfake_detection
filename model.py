@@ -27,7 +27,7 @@ class SpoofDetector(nn.Module):
             self.net.freeze_base_model()              # option : tout geler sauf la tête
 
     @staticmethod
-    def normalize(self, x):
+    def normalize(x):
         """Même normalisation que le feature extractor, mais en torch (sur GPU)."""
         mean = x.mean(dim=1, keepdim=True)
         var = x.var(dim=1, keepdim=True, unbiased=False)
