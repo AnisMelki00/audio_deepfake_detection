@@ -14,7 +14,7 @@ from data import get_loaders, BackgroundNoise, power
 
 
 DRY_RUN = False                      # True = test rapide
-USE_LORA = C.USE_LORA                # False pour la baseline
+#USE_LORA = C.USE_LORA                # False pour la baseline
 
 os.makedirs(C.OUT_DIR, exist_ok=True)
 set_seed(C.SEED)
