@@ -21,7 +21,7 @@ from tqdm.auto import tqdm
 import config as C
 from data import get_loaders
 from model import SpoofDetector, count_params
-
+from transformers import get_linear_schedule_with_warmup
 BONA = C.LABEL2ID["bonafide"]
 SPOOF = C.LABEL2ID["spoof"]
 
@@ -50,20 +50,33 @@ class Trainer:
     """
 
     def __init__(self, model, train_loader, dev_clean_loader, dev_noisy_loader,
-                 device, max_train_steps=None, max_val_batches=None,use_lora=False):
+                 device, max_train_steps=None, max_val_batches=None,use_lora=False,exp_name):
         self.model = model.to(device)
         self.device = device
         self.train_loader = train_loader
         self.dev_loaders = {"clean": dev_clean_loader, "noisy": dev_noisy_loader}
         self.max_train_steps = max_train_steps      # limites pour --dry_run
         self.max_val_batches = max_val_batches
-
+        self.exp_name = exp_name
         self.use_amp = device == "cuda"             # float16 sur GPU
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.use_amp)
-
+                                                       
         self.criterion = self.build_loss()
         self.use_lora = use_lora
+        self.optimizer = self.build_optimizer()
+                
+        steps_per_epoch = min(
+            len(self.train_loader),
+            self.max_train_steps
+        ) if self.max_train_steps else len(self.train_loader)
 
+        total_steps = steps_per_epoch * C.EPOCHS
+
+        self.scheduler = get_linear_schedule_with_warmup(
+            self.optimizer,
+            num_warmup_steps=int(C.WARMUP_STEPS * total_steps),
+            num_training_steps=total_steps
+        )
         self.history = []
         self.best_score = math.inf
         self.ckpt_path = os.path.join(C.OUT_DIR, "best_model.pt")
@@ -81,7 +94,7 @@ class Trainer:
               f"-> poids {[round(w, 3) for w in weights.tolist()]}")
         return nn.CrossEntropyLoss(weight=weights.to(self.device))
 
-    def optimizer(self, lr_lora=3e-4, lr_head=1e-3,
+    def build_optimizer(self, lr_lora=3e-4, lr_head=1e-3,
                    lr_backbone=5e-5, weight_decay=0.01):
         groups = {"lora": [], "head": [], "backbone": []}
         lrs = {"lora": lr_lora, "head": lr_head, "backbone": lr_backbone}
@@ -113,6 +126,8 @@ class Trainer:
         self.model.train()
         total_loss, n = 0.0, 0
         bar = tqdm(self.train_loader, desc=f"epoch {epoch} [train]", leave=False)
+        
+       
         for step, (x, y, _) in enumerate(bar):
             if self.max_train_steps and step >= self.max_train_steps:
                 break
@@ -125,13 +140,16 @@ class Trainer:
                 loss = self.criterion(logits.float(), y)
 
             # 3. calculer les gradients  4. corriger les poids
-            optimizer = self.optimizer()
-            optimizer.zero_grad(set_to_none=True)
+            
+            self.optimizer.zero_grad(set_to_none=True)
             self.scaler.scale(loss).backward()
-            self.scaler.unscale_(optimizer)
+            self.scaler.unscale_(self.optimizer)
             nn.utils.clip_grad_norm_(self.model.parameters(), C.GRAD_CLIP)
-            self.scaler.step(optimizer)
+            old_scale = self.scaler.get_scale()
+            self.scaler.step(self.optimizer)
             self.scaler.update()
+            if self.scaler.get_scale() >= old_scale:
+              self.scheduler.step()
 
             total_loss += loss.item() * len(y)
             n += len(y)
@@ -185,15 +203,23 @@ class Trainer:
     def save_metrics(self, log):
         """Ajoute une ligne à l'historique et réécrit history.json."""
         self.history.append(log)
+        self.history_path = os.path.join(C.OUT_DIR, f"history_{self.exp_name}.json")
+
         with open(self.history_path, "w") as f:
             json.dump(self.history, f, indent=2)
 
     def save_model(self, epoch, metrics):
         """Sauvegarde les poids + les infos utiles pour savoir d'où vient ce checkpoint."""
-        torch.save({"model": self.model.state_dict(),
-                    "epoch": epoch,
-                    "metrics": metrics,
-                    "ssl_model": C.SSL_MODEL}, self.ckpt_path)
+        self.ckpt_path = os.path.join(C.OUT_DIR, f"best_model_{self.exp_name}.pt")
+        torch.save({
+                        "model": self.model.state_dict(),
+                        "optimizer": self.optimizer.state_dict(),
+                        "scheduler": self.scheduler.state_dict(),
+                        "scaler": self.scaler.state_dict(),
+                        "epoch": epoch,
+                        "metrics": metrics,
+                        "ssl_model": C.SSL_MODEL
+                    }, self.ckpt_path)
 
     def load_model(self, path=None):
         ckpt = torch.load(path or self.ckpt_path, map_location=self.device)
@@ -204,9 +230,9 @@ class Trainer:
     # ------------------------------------------------------------------
     # 6. Boucle complète
     # ------------------------------------------------------------------
-    def fit(self, epochs):
+    def fit(self):
         no_progress = 0
-        for epoch in range(1, epochs + 1):
+        for epoch in range(1, C.EPOCHS + 1):
             t0 = time.time()
             train_loss = self.train_one_epoch(epoch)
             metrics = self.compute_metrics(epoch)
