@@ -56,6 +56,8 @@ EPOCHS = 20
 USE_LORA = False
 FREEZE_SSL = True
 GRAD_CLIP = 1.0
+W_CLEAN = 0.5
+W_NOISY = 0.5
 # ---------- 5. Labels et sous-ensembles ----------
 LABEL2ID = {"bonafide": 0, "spoof": 1}
 TRAIN_SPOOF_PER_ATTACK = 1000   # spoof gardés par attaque dans le train
