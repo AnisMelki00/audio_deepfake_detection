@@ -50,7 +50,7 @@ class Trainer:
     """
 
     def __init__(self, model, train_loader, dev_clean_loader, dev_noisy_loader,
-                 device, max_train_steps=None, max_val_batches=None):
+                 device, max_train_steps=None, max_val_batches=None,use_lora=False):
         self.model = model.to(device)
         self.device = device
         self.train_loader = train_loader
@@ -63,6 +63,7 @@ class Trainer:
 
         self.criterion = self.build_loss()
         self.optimizer = self.build_optimizer()
+        self.use_lora = use_lora
 
         self.history = []
         self.best_score = math.inf
@@ -81,7 +82,7 @@ class Trainer:
               f"-> poids {[round(w, 3) for w in weights.tolist()]}")
         return nn.CrossEntropyLoss(weight=weights.to(self.device))
 
-    def build_optimizer(model, use_lora=False, lr_lora=3e-4, lr_head=1e-3,
+    def build_optimizer(model, use_lora=self.use_lora, lr_lora=3e-4, lr_head=1e-3,
                    lr_backbone=5e-5, weight_decay=0.01):
         groups = {"lora": [], "head": [], "backbone": []}
         lrs = {"lora": lr_lora, "head": lr_head, "backbone": lr_backbone}
