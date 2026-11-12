@@ -235,31 +235,3 @@ class Trainer:
 # ======================================================================
 # Lancement-
 # ======================================================================
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--dry_run", action="store_true",
-                        help="test rapide : 20 batchs d'entraînement, 5 de validation, 1 epoch")
-    args = parser.parse_args()
-
-    set_seed(C.SEED)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    print("device :", device)
-
-    train_loader, dev_clean, dev_noisy = get_loaders(
-        batch_size=C.BATCH_SIZE, num_workers=C.NUM_WORKERS,
-        snr_range=C.TRAIN_SNR_RANGE, p=C.TRAIN_NOISE_P, val_snr=C.VAL_SNR,
-        train_spoof_per_attack=C.TRAIN_SPOOF_PER_ATTACK,
-        dev_spoof_per_attack=C.DEV_SPOOF_PER_ATTACK)
-
-    model = SpoofDetector(freeze_ssl=C.FREEZE_SSL)
-    total, trainable = count_params(model)
-    print(f"paramètres : {total/1e6:.1f} M | entraînables : {trainable/1e6:.1f} M")
-
-    trainer = Trainer(model, train_loader, dev_clean, dev_noisy, device,
-                      max_train_steps=20 if args.dry_run else None,
-                      max_val_batches=5 if args.dry_run else None)
-    trainer.fit(epochs=1 if args.dry_run else C.EPOCHS)
-
-
-if __name__ == "__main__":
-    main()
