@@ -233,7 +233,7 @@ class Trainer:
         print(f"\nMeilleur score : {self.best_score:.2f} -> {self.ckpt_path}")
 
 # ======================================================================
-# Lancement
+# Lancement-
 # ======================================================================
 def main():
     parser = argparse.ArgumentParser()
