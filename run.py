@@ -39,5 +39,5 @@ print(f"paramètres : {total/1e6:.1f} M | entraînables : {trainable/1e6:.1f} M"
 trainer = Trainer(model, train_loader, dev_clean_loader, dev_noisy_loader, device,
                   max_train_steps=20 if DRY_RUN else None,
                   max_val_batches=5 if DRY_RUN else None,
-                  use_lora=USE_LORA)
+                  use_lora = C.USE_LORA)
 trainer.fit(epochs=1 if DRY_RUN else C.EPOCHS)
