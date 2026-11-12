@@ -6,7 +6,7 @@ import torch
 import config as C
 from data import get_loaders
 from model import SpoofDetector, count_params
-from train import Trainer, set_seed, apply_lora
+from train import Trainer, set_seed, #apply_lora
 import random, numpy as np, torch
 from IPython.display import Audio, display
 from config import NOISE_DIR, SR
@@ -30,8 +30,8 @@ train_loader, dev_clean_loader, dev_noisy_loader = get_loaders(
 
 # 2. Modèle (+ LoRA si demandé, AVANT le Trainer)
 model = SpoofDetector(freeze_ssl=C.FREEZE_SSL)
-if USE_LORA:
-    model = apply_lora(model)
+#if USE_LORA:
+#    model = apply_lora(model)
 total, trainable = count_params(model)
 print(f"paramètres : {total/1e6:.1f} M | entraînables : {trainable/1e6:.1f} M")
 
