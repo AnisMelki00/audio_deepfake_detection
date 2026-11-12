@@ -62,7 +62,6 @@ class Trainer:
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.use_amp)
 
         self.criterion = self.build_loss()
-        self.optimizer = self.build_optimizer()
         self.use_lora = use_lora
 
         self.history = []
@@ -82,7 +81,7 @@ class Trainer:
               f"-> poids {[round(w, 3) for w in weights.tolist()]}")
         return nn.CrossEntropyLoss(weight=weights.to(self.device))
 
-    def build_optimizer(self, lr_lora=3e-4, lr_head=1e-3,
+    def optimizer(self, lr_lora=3e-4, lr_head=1e-3,
                    lr_backbone=5e-5, weight_decay=0.01):
         groups = {"lora": [], "head": [], "backbone": []}
         lrs = {"lora": lr_lora, "head": lr_head, "backbone": lr_backbone}
