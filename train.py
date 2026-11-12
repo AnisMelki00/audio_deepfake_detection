@@ -82,12 +82,12 @@ class Trainer:
               f"-> poids {[round(w, 3) for w in weights.tolist()]}")
         return nn.CrossEntropyLoss(weight=weights.to(self.device))
 
-    def build_optimizer(self,model, lr_lora=3e-4, lr_head=1e-3,
+    def build_optimizer(self, lr_lora=3e-4, lr_head=1e-3,
                    lr_backbone=5e-5, weight_decay=0.01):
         groups = {"lora": [], "head": [], "backbone": []}
         lrs = {"lora": lr_lora, "head": lr_head, "backbone": lr_backbone}
 
-        for n, p in model.named_parameters():
+        for n, p in self.model.named_parameters():
             if not p.requires_grad:
                 continue
             if self.use_lora and "lora_" in n:                       # tested first
