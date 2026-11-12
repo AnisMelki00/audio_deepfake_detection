@@ -50,7 +50,7 @@ class Trainer:
     """
 
     def __init__(self, model, train_loader, dev_clean_loader, dev_noisy_loader,
-                 device, max_train_steps=None, max_val_batches=None,use_lora=False,exp_name):
+                 device, max_train_steps=None, max_val_batches=None,use_lora=False,exp_name='Base'):
         self.model = model.to(device)
         self.device = device
         self.train_loader = train_loader
