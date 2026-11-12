@@ -125,11 +125,12 @@ class Trainer:
                 loss = self.criterion(logits.float(), y)
 
             # 3. calculer les gradients  4. corriger les poids
-            self.optimizer.zero_grad(set_to_none=True)
+            optimizer = self.optimizer()
+            optimizer.zero_grad(set_to_none=True)
             self.scaler.scale(loss).backward()
-            self.scaler.unscale_(self.optimizer)
+            self.scaler.unscale_(optimizer)
             nn.utils.clip_grad_norm_(self.model.parameters(), C.GRAD_CLIP)
-            self.scaler.step(self.optimizer)
+            self.scaler.step(optimizer)
             self.scaler.update()
 
             total_loss += loss.item() * len(y)
