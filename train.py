@@ -179,7 +179,7 @@ class Trainer:
         return m
 
     # ------------------------------------------------------------------
-    # 5. Sauvegardes
+    # 5. Sauvegardes-
     # ------------------------------------------------------------------
     def save_metrics(self, log):
         """Ajoute une ligne à l'historique et réécrit history.json."""
