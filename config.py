@@ -48,14 +48,15 @@ AUDIO_DIRS = {s: f"{LA_ROOT}/ASVspoof2019_LA_{s}/flac" for s in ["train", "dev",
 
 # ---------- 4. Paramètres audio ----------
 SR = 16000          # fréquence d'échantillonnage
-MAX_LEN = 64600     # ~4 s : longueur fixe des exemples
+MAX_LEN = 64000     # ~4 s : longueur fixe des exemples
 SEED = 1234
 
 # ---------- 5. Labels et sous-ensembles ----------
 LABEL2ID = {"bonafide": 0, "spoof": 1}
 TRAIN_SPOOF_PER_ATTACK = 1000   # spoof gardés par attaque dans le train
 DEV_SPOOF_PER_ATTACK = 500      # spoof gardés par attaque dans le dev
-
+# ---------- Modèle ----------
+SSL_MODEL = "facebook/wav2vec2-xls-r-300m"   # wav2vec 2.0 XLS-R, 300M paramètres
 
 # ---------- 6. Vérification (seulement avec "python config.py") ----------
 if __name__ == "__main__":
