@@ -82,7 +82,7 @@ class Trainer:
               f"-> poids {[round(w, 3) for w in weights.tolist()]}")
         return nn.CrossEntropyLoss(weight=weights.to(self.device))
 
-    def build_optimizer(model, use_lora=self.use_lora, lr_lora=3e-4, lr_head=1e-3,
+    def build_optimizer(self,model, lr_lora=3e-4, lr_head=1e-3,
                    lr_backbone=5e-5, weight_decay=0.01):
         groups = {"lora": [], "head": [], "backbone": []}
         lrs = {"lora": lr_lora, "head": lr_head, "backbone": lr_backbone}
@@ -90,14 +90,14 @@ class Trainer:
         for n, p in model.named_parameters():
             if not p.requires_grad:
                 continue
-            if use_lora and "lora_" in n:                       # tested first
+            if self.use_lora and "lora_" in n:                       # tested first
                 groups["lora"].append(p)
             elif any(k in n for k in ("projector", "classifier", "layer_weights")):
                 groups["head"].append(p)
             else:
                 groups["backbone"].append(p)
 
-        if use_lora and not groups["lora"]:
+        if self.use_lora and not groups["lora"]:
             print("⚠️ use_lora=True but no 'lora_' parameters found — inject LoRA first.")
 
         param_groups = [{"params": ps, "lr": lrs[k], "name": k}
