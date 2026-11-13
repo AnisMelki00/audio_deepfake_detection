@@ -1,0 +1,12 @@
+{
+  "dataset": "demand",
+  "name": "TBUS_16k.zip",
+  "url": "https://zenodo.org/api/records/1227121/files/TBUS_16k.zip/content",
+  "size": 128916709,
+  "checksum": "706b11b0d8504f9f3b3f3211e91b3863",
+  "algorithm": "md5",
+  "path": "data/downloads/demand/TBUS_16k.zip",
+  "sha256": "82e79983c91c69acbabf76d56b3fc75ab06e0f1c539eadaaf21d297987a97a5a",
+  "verified_at_utc": "2026-11-13T19:55:54.874854+00:00",
+  "archive_crc_verified": true
+}

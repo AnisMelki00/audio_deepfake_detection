@@ -1,0 +1,12 @@
+{
+  "dataset": "asvspoof2019_la",
+  "name": "LICENSE_text.txt",
+  "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/60c7de6d-37d3-45c1-b52e-9f18b0338e47/content",
+  "size": 19941,
+  "checksum": "fba2ad2f4b0620a49306799ffea58f0d",
+  "algorithm": "md5",
+  "path": "data/downloads/asvspoof2019_la/LICENSE_text.txt",
+  "sha256": "99a4d3e0db6f9a5cd8871f9737b207af01de333f57c6269a11ce755227c1555d",
+  "verified_at_utc": "2026-11-13T19:55:01.641553+00:00",
+  "archive_crc_verified": false
+}

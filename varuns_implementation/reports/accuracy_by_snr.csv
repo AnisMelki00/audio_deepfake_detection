@@ -1,0 +1,5 @@
+condition,snr_db,noise_to_speech_power_ratio,all_environments_accuracy_percent,calibration_environments_accuracy_percent,held_out_environments_accuracy_percent
+clean,,0,97.16666666666667,97.16666666666667,97.16666666666667
+20 dB,20,0.01,94.75,94.75,94.75
+10 dB,10,0.1,93.91666666666667,94.875,92.0
+0 dB,0,1.0,80.52777777777777,87.95833333333333,65.66666666666667

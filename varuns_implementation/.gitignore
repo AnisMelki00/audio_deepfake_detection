@@ -1,0 +1,17 @@
+.venv/
+.tools/
+.cache/
+# Also ignore local runtime links (directory-only patterns miss symlinks).
+/.venv
+/.tools
+/.cache
+.pytest_cache/
+runs/setup/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+data/downloads/
+data/raw/
+models/pretrained/
+runs/**/*.pt
+runs/**/*.safetensors

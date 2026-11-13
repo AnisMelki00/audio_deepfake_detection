@@ -1,0 +1,24 @@
+{
+  "repo": "rudranshiverma/audio-deepfake-detection-model",
+  "revision": "ddb4d7cf009e039d5f6f63e0f005cd35c24eea6c",
+  "filename": "wav2vec2_seed0.pt",
+  "sha256": "58dd55996a0c759c8eb97b64bd0f6ef35b2e41090d97fafdcca9521374576212",
+  "expected_sha256": "58dd55996a0c759c8eb97b64bd0f6ef35b2e41090d97fafdcca9521374576212",
+  "source_repo": "rudranshiverma/audioinsight-deepfake-audio-detection",
+  "source_revision": "6edf4d952edd5273ad0e1099b8fc99e7225680a1",
+  "source_hashes": {
+    "README.md": "7d5930bd250a9406b6ad8ef7abf3d206104e41d07ac0d3f2e5d2590b14289f4b",
+    "THIRD_PARTY_LICENSES.md": "76c57e984fcfe9737e61fa7623314908ec4fe93e656d2239465cfb46a3b872b6",
+    "backend/config.py": "bf4eb0cc535e7be3ad20be20a0d16083644d0acee28fc2fa153d83293fa31856",
+    "backend/inference.py": "06196403170ad046898599343358041f3e07ae88319a5d664ee2c83ab4ce197b",
+    "backend/preprocess.py": "d16a874bcd40e57e3b339cb765a0a8b60a4242e209e5c5d618aa5c5037562d6b",
+    "src/audio_utils.py": "658e72bce98221b0e1155793a9c2538bba68eb08352708116dfee07e9d82d5cf",
+    "src/rawboost.py": "1733648bf6685021c8c3e189942e704776d4071c05686534eacd5b01cc58df25",
+    "notebooks/00_data_prep.ipynb": "7a9243a0f71c0e0bd8a5b48b4b10f18402e5fbf1f66dcb188e3da26eee13e8e3",
+    "notebooks/02_wav2vec2.ipynb": "42e3e95606b9d07c2df5d6eb1c8b8974d3235b85e036621801c781a63c4d5296",
+    "notebooks/03_score_dump.ipynb": "6afefd1b0cc04a6af611114ccf96bfa2fa96c0e9dccd3eb968dc9e7994bc332a"
+  },
+  "retrieved_at_utc": "2026-11-13T20:00:43.858705+00:00",
+  "rejected_candidate": "caa-speech-detection-asvspoof2019/wav2vec2-v2-unfrozen",
+  "rejection_reason": "Referenced source repository returns HTTP 404; exact preprocessing and training code unavailable."
+}

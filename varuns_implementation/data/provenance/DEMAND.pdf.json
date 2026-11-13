@@ -1,0 +1,12 @@
+{
+  "dataset": "demand",
+  "name": "DEMAND.pdf",
+  "url": "https://zenodo.org/api/records/1227121/files/DEMAND.pdf/content",
+  "size": 87837,
+  "checksum": "a513afe131e08cdacf7c1854b174d5ab",
+  "algorithm": "md5",
+  "path": "data/downloads/demand/DEMAND.pdf",
+  "sha256": "debec0d9de603c800a062108a065efb61d87b56cd1718b0b61566e2fed6b4800",
+  "verified_at_utc": "2026-11-13T19:55:03.018451+00:00",
+  "archive_crc_verified": false
+}

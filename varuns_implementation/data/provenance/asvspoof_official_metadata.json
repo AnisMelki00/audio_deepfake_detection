@@ -1,0 +1,350 @@
+{
+  "_embedded": {
+    "bitstreams": [
+      {
+        "id": "8dd50200-9778-4eae-863b-f6f3bfc21983",
+        "uuid": "8dd50200-9778-4eae-863b-f6f3bfc21983",
+        "name": "asvspoof2019_evaluation_plan.pdf",
+        "handle": null,
+        "metadata": {
+          "dc.source": [
+            {
+              "value": "class org.dspace.app.itemimport.ItemImport",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.title": [
+            {
+              "value": "asvspoof2019_evaluation_plan.pdf",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ]
+        },
+        "bundleName": "ORIGINAL",
+        "sizeBytes": 6096753,
+        "checkSum": {
+          "checkSumAlgorithm": "MD5",
+          "value": "3b9efadef04332528203882c69c06d8f"
+        },
+        "sequenceId": 1,
+        "type": "bitstream",
+        "_links": {
+          "content": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/8dd50200-9778-4eae-863b-f6f3bfc21983/content"
+          },
+          "bundle": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/8dd50200-9778-4eae-863b-f6f3bfc21983/bundle"
+          },
+          "format": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/8dd50200-9778-4eae-863b-f6f3bfc21983/format"
+          },
+          "thumbnail": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/8dd50200-9778-4eae-863b-f6f3bfc21983/thumbnail"
+          },
+          "accessStatus": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/8dd50200-9778-4eae-863b-f6f3bfc21983/accessStatus"
+          },
+          "self": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/8dd50200-9778-4eae-863b-f6f3bfc21983"
+          }
+        }
+      },
+      {
+        "id": "bed1c1fb-5430-41c6-944e-9e079e61f5af",
+        "uuid": "bed1c1fb-5430-41c6-944e-9e079e61f5af",
+        "name": "asvspoof2019_Interspeech2019_submission.pdf",
+        "handle": null,
+        "metadata": {
+          "dc.source": [
+            {
+              "value": "class org.dspace.app.itemimport.ItemImport",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.title": [
+            {
+              "value": "asvspoof2019_Interspeech2019_submission.pdf",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ]
+        },
+        "bundleName": "ORIGINAL",
+        "sizeBytes": 1005630,
+        "checkSum": {
+          "checkSumAlgorithm": "MD5",
+          "value": "e0158096cbdf76771718ba62192f1502"
+        },
+        "sequenceId": 2,
+        "type": "bitstream",
+        "_links": {
+          "content": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/bed1c1fb-5430-41c6-944e-9e079e61f5af/content"
+          },
+          "bundle": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/bed1c1fb-5430-41c6-944e-9e079e61f5af/bundle"
+          },
+          "format": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/bed1c1fb-5430-41c6-944e-9e079e61f5af/format"
+          },
+          "thumbnail": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/bed1c1fb-5430-41c6-944e-9e079e61f5af/thumbnail"
+          },
+          "accessStatus": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/bed1c1fb-5430-41c6-944e-9e079e61f5af/accessStatus"
+          },
+          "self": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/bed1c1fb-5430-41c6-944e-9e079e61f5af"
+          }
+        }
+      },
+      {
+        "id": "a9f87c35-f055-4015-80e2-2fdff0d46269",
+        "uuid": "a9f87c35-f055-4015-80e2-2fdff0d46269",
+        "name": "LA.zip",
+        "handle": null,
+        "metadata": {
+          "dc.source": [
+            {
+              "value": "class org.dspace.app.itemimport.ItemImport",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.title": [
+            {
+              "value": "LA.zip",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ]
+        },
+        "bundleName": "ORIGINAL",
+        "sizeBytes": 7640952520,
+        "checkSum": {
+          "checkSumAlgorithm": "MD5",
+          "value": "30c98f11d8b2bc21f2c257bfd78bb5c5"
+        },
+        "sequenceId": 3,
+        "type": "bitstream",
+        "_links": {
+          "content": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269/content"
+          },
+          "bundle": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269/bundle"
+          },
+          "format": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269/format"
+          },
+          "thumbnail": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269/thumbnail"
+          },
+          "accessStatus": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269/accessStatus"
+          },
+          "self": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269"
+          }
+        }
+      },
+      {
+        "id": "852ec9ad-fe51-48e7-93bd-5259b94e25d6",
+        "uuid": "852ec9ad-fe51-48e7-93bd-5259b94e25d6",
+        "name": "PA.zip",
+        "handle": null,
+        "metadata": {
+          "dc.source": [
+            {
+              "value": "class org.dspace.app.itemimport.ItemImport",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.title": [
+            {
+              "value": "PA.zip",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ]
+        },
+        "bundleName": "ORIGINAL",
+        "sizeBytes": 17662711934,
+        "checkSum": {
+          "checkSumAlgorithm": "MD5",
+          "value": "d04677b4f51f4fa6755bf5572beefc04"
+        },
+        "sequenceId": 4,
+        "type": "bitstream",
+        "_links": {
+          "content": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/852ec9ad-fe51-48e7-93bd-5259b94e25d6/content"
+          },
+          "bundle": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/852ec9ad-fe51-48e7-93bd-5259b94e25d6/bundle"
+          },
+          "format": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/852ec9ad-fe51-48e7-93bd-5259b94e25d6/format"
+          },
+          "thumbnail": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/852ec9ad-fe51-48e7-93bd-5259b94e25d6/thumbnail"
+          },
+          "accessStatus": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/852ec9ad-fe51-48e7-93bd-5259b94e25d6/accessStatus"
+          },
+          "self": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/852ec9ad-fe51-48e7-93bd-5259b94e25d6"
+          }
+        }
+      },
+      {
+        "id": "765597d6-633f-418a-96b0-39274a8d56c9",
+        "uuid": "765597d6-633f-418a-96b0-39274a8d56c9",
+        "name": "README.txt",
+        "handle": null,
+        "metadata": {
+          "dc.source": [
+            {
+              "value": "class org.dspace.app.itemimport.ItemImport",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.title": [
+            {
+              "value": "README.txt",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ]
+        },
+        "bundleName": "ORIGINAL",
+        "sizeBytes": 13139,
+        "checkSum": {
+          "checkSumAlgorithm": "MD5",
+          "value": "2d0ded535990d68341c5369d828416de"
+        },
+        "sequenceId": 5,
+        "type": "bitstream",
+        "_links": {
+          "content": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/765597d6-633f-418a-96b0-39274a8d56c9/content"
+          },
+          "bundle": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/765597d6-633f-418a-96b0-39274a8d56c9/bundle"
+          },
+          "format": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/765597d6-633f-418a-96b0-39274a8d56c9/format"
+          },
+          "thumbnail": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/765597d6-633f-418a-96b0-39274a8d56c9/thumbnail"
+          },
+          "accessStatus": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/765597d6-633f-418a-96b0-39274a8d56c9/accessStatus"
+          },
+          "self": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/765597d6-633f-418a-96b0-39274a8d56c9"
+          }
+        }
+      },
+      {
+        "id": "60c7de6d-37d3-45c1-b52e-9f18b0338e47",
+        "uuid": "60c7de6d-37d3-45c1-b52e-9f18b0338e47",
+        "name": "LICENSE_text.txt",
+        "handle": null,
+        "metadata": {
+          "dc.description": [
+            {
+              "value": "Licence file",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.source": [
+            {
+              "value": "LICENSE_text.txt",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.title": [
+            {
+              "value": "LICENSE_text.txt",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ]
+        },
+        "bundleName": "ORIGINAL",
+        "sizeBytes": 19941,
+        "checkSum": {
+          "checkSumAlgorithm": "MD5",
+          "value": "fba2ad2f4b0620a49306799ffea58f0d"
+        },
+        "sequenceId": 6,
+        "type": "bitstream",
+        "_links": {
+          "content": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/60c7de6d-37d3-45c1-b52e-9f18b0338e47/content"
+          },
+          "bundle": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/60c7de6d-37d3-45c1-b52e-9f18b0338e47/bundle"
+          },
+          "format": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/60c7de6d-37d3-45c1-b52e-9f18b0338e47/format"
+          },
+          "thumbnail": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/60c7de6d-37d3-45c1-b52e-9f18b0338e47/thumbnail"
+          },
+          "accessStatus": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/60c7de6d-37d3-45c1-b52e-9f18b0338e47/accessStatus"
+          },
+          "self": {
+            "href": "https://datashare.ed.ac.uk/server/api/core/bitstreams/60c7de6d-37d3-45c1-b52e-9f18b0338e47"
+          }
+        }
+      }
+    ]
+  },
+  "page": {
+    "number": 0,
+    "size": 100,
+    "totalPages": 1,
+    "totalElements": 6
+  },
+  "_links": {
+    "self": {
+      "href": "https://datashare.ed.ac.uk/server/api/core/bundles/d7e9ad8b-23c2-4a84-b9e7-0cd307dfec46/bitstreams?size=100"
+    }
+  }
+}

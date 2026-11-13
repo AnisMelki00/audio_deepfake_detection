@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "optimizer_steps": 0,
+  "validation_inputs": 7800,
+  "test_inputs": 11400,
+  "test_utterances": 600,
+  "test_conditions": 19,
+  "calibration": {
+    "threshold_logit": 5.0053277015686035,
+    "threshold_sigmoid": 0.9933424750107248,
+    "weighted_validation_f1": 0.982009100455022,
+    "fitted_on": "validation_only",
+    "clean_total_weight": 0.5,
+    "seen_noise_total_weight": 0.5,
+    "tie_rule": "nearest zero logit, then lower threshold",
+    "scores_sha256": "b0f47dc62d0de69e76a96a38f3f62fd21476c84ceaddfbbba8935c4d18043937",
+    "held_out_noise_used": false
+  },
+  "macro_average_by_noise_group": {
+    "clean": {
+      "eer_percent": 0.666666666666671,
+      "f1": 0.9709401709401709,
+      "recall": 0.9466666666666667
+    },
+    "seen": {
+      "eer_percent": 5.361111111111112,
+      "f1": 0.9169765048467063,
+      "recall": 0.8658333333333333
+    },
+    "held_out": {
+      "eer_percent": 15.0,
+      "f1": 0.8007685057548857,
+      "recall": 0.7322222222222222
+    }
+  },
+  "checkpoint_sha256": "58dd55996a0c759c8eb97b64bd0f6ef35b2e41090d97fafdcca9521374576212",
+  "config_sha256": "46b1f598442ec6acff2ce14540267694b6cf69d1d89c903ab4be495a73d30779"
+}
