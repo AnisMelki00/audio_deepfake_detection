@@ -1,0 +1,463 @@
+{
+  "created": "2018-04-24T10:46:21.267306+00:00",
+  "modified": "2024-08-02T17:16:41.704421+00:00",
+  "id": 1227121,
+  "conceptrecid": "1227120",
+  "doi": "10.5281/zenodo.1227121",
+  "conceptdoi": "10.5281/zenodo.1227120",
+  "doi_url": "https://doi.org/10.5281/zenodo.1227121",
+  "metadata": {
+    "title": "DEMAND: a collection of multi-channel recordings of acoustic noise in diverse environments",
+    "doi": "10.5281/zenodo.1227121",
+    "publication_date": "2013-06-09",
+    "description": "<p><strong>DEMAND: Diverse Environments Multichannel Acoustic Noise Database</strong></p>\n\n<p>A database of 16-channel environmental noise recordings</p>\n\n<p><strong>Introduction</strong></p>\n\n<p>Microphone arrays, a (typically regular) arrangement of several microphones, allow for a number of interesting signal processing techniques. The correlation of audio signals from microphones that are located in close proximity with each other can, for example, be used to determine the spatial location of sound source relative to the array, or to isolate or enhance a signal based on the direction from which the sound reaches the array.</p>\n\n<p>Typically, experiments with microphone arrays that consider acoustic background noise use controlled environments or simulated environments. Such artificial setups will in general be sparse in terms of noise sources. Other pre-existing real-world noise databases (e.g. the <a href=\"http://catalog.elra.info/product_info.php?products_id=693\">AURORA-2</a> corpus, the <a href=\"http://spandh.dcs.shef.ac.uk/projects/chime/PCC/datasets.html\">CHiME</a> background noise data, or the <a href=\"http://www.speech.cs.cmu.edu/comp.speech/Section1/Data/noisex.html\">NOISEX-92</a> database) tend to provide only a very limited variety of environments and are limited to at most 2 channels.</p>\n\n<p>The DEMAND (Diverse Environments Multichannel Acoustic Noise Database) presented here provides a set of recordings that allow testing of algorithms using real-world noise in a variety of settings. This version provides 15 recordings. All recordings are made with a 16-channel array, with the smallest distance between microphones being 5 cm and the largest being 21.8 cm.</p>\n\n<p><strong>License</strong></p>\n\n<p>This work, the audio data and the document describing it, is licensed under a <a href=\"http://creativecommons.org/licenses/by-sa/3.0/deed.en_CA\">Creative Commons Attribution-ShareAlike 3.0 Unported License</a>.</p>\n\n<p><strong>The data</strong></p>\n\n<p>A description of the data and the recording equipment is provided in the file <strong>DEMAND.pdf</strong>. All recordings are available as 16 single-channel WAV files in one directory at both 48 kHz and 16 kHz sampling rates. All files are compressed into &quot;zip&quot; files.</p>\n\n<p><strong>Other information</strong></p>\n\n<p>The MATLAB scripts listed in the documentation can be found in the file <strong>scripts.zip</strong>.</p>\n\n<p><strong>The Authors</strong></p>\n\n<p>This work was created by Joachim Thiemann (IRISA-CNRS), Nobutaka Ito (University of Tokyo), and Emmanuel Vincent (Inria Rennes - Bretagne Atlantique). It was supported by Inria under the Associate Team Program <a href=\"http://versamus.inria.fr\">VERSAMUS</a>.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Thiemann, Joachim",
+        "affiliation": "IRISA-CNRS",
+        "orcid": "0000-0002-8617-8330"
+      },
+      {
+        "name": "Ito, Nobutaka",
+        "affiliation": "University of Tokyo"
+      },
+      {
+        "name": "Vincent, Emmanuel",
+        "affiliation": "INRIA"
+      }
+    ],
+    "keywords": [
+      "Noise",
+      "Multichannel Audio",
+      "Microphone Array"
+    ],
+    "version": "1.0",
+    "language": "eng",
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "meeting": {
+      "title": "21st International Congress on Acoustics",
+      "acronym": "ICA 2013",
+      "dates": "2-7 June 2013",
+      "place": "Montreal, Canada",
+      "url": "https://acousticalsociety.org/montreal-canada/"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "1227120"
+          }
+        }
+      ]
+    },
+    "notes": "Supported by Inria under the Associate Team Program VERSAMUS"
+  },
+  "title": "DEMAND: a collection of multi-channel recordings of acoustic noise in diverse environments",
+  "links": {
+    "self": "https://zenodo.org/api/records/1227121",
+    "self_html": "https://zenodo.org/records/1227121",
+    "preview_html": "https://zenodo.org/records/1227121?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.1227121",
+    "self_doi": "https://doi.org/10.5281/zenodo.1227121",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.1227121",
+    "reserve_doi": "https://zenodo.org/api/records/1227121/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/1227120",
+    "parent_html": "https://zenodo.org/records/1227120",
+    "parent_doi": "https://doi.org/10.5281/zenodo.1227120",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.1227120",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:1227121/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:1227121/sequence/default",
+    "files": "https://zenodo.org/api/records/1227121/files",
+    "media_files": "https://zenodo.org/api/records/1227121/media-files",
+    "thumbnails": {
+      "10": "https://zenodo.org/api/iiif/record:1227121:DEMAND.pdf/full/%5E10,/0/default.jpg",
+      "50": "https://zenodo.org/api/iiif/record:1227121:DEMAND.pdf/full/%5E50,/0/default.jpg",
+      "100": "https://zenodo.org/api/iiif/record:1227121:DEMAND.pdf/full/%5E100,/0/default.jpg",
+      "250": "https://zenodo.org/api/iiif/record:1227121:DEMAND.pdf/full/%5E250,/0/default.jpg",
+      "750": "https://zenodo.org/api/iiif/record:1227121:DEMAND.pdf/full/%5E750,/0/default.jpg",
+      "1200": "https://zenodo.org/api/iiif/record:1227121:DEMAND.pdf/full/%5E1200,/0/default.jpg"
+    },
+    "latest": "https://zenodo.org/api/records/1227121/versions/latest",
+    "latest_html": "https://zenodo.org/records/1227121/latest",
+    "versions": "https://zenodo.org/api/records/1227121/versions",
+    "draft": "https://zenodo.org/api/records/1227121/draft",
+    "access_links": "https://zenodo.org/api/records/1227121/access/links",
+    "access_grants": "https://zenodo.org/api/records/1227121/access/grants",
+    "access_users": "https://zenodo.org/api/records/1227121/access/users",
+    "access_request": "https://zenodo.org/api/records/1227121/access/request",
+    "access": "https://zenodo.org/api/records/1227121/access",
+    "communities": "https://zenodo.org/api/records/1227121/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/1227121/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/1227121/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/1227121/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/1227121/quota-increase",
+    "requests": "https://zenodo.org/api/records/1227121/requests"
+  },
+  "updated": "2024-08-02T17:16:41.704421+00:00",
+  "recid": "1227121",
+  "revision": 9,
+  "files": [
+    {
+      "id": "9354287b-6a9c-4727-98ef-b6f5c91fbc15",
+      "key": "PRESTO_16k.zip",
+      "size": 111292815,
+      "checksum": "md5:b98d2e6854eeebb397f29a8ad7457092",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/PRESTO_16k.zip/content"
+      }
+    },
+    {
+      "id": "691157ba-4878-4764-bb37-773505ef5481",
+      "key": "PCAFETER_48k.zip",
+      "size": 314117272,
+      "checksum": "md5:b7b8b10f41b747cd0fd3849db13cebd2",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/PCAFETER_48k.zip/content"
+      }
+    },
+    {
+      "id": "825644d7-7a49-488a-ab71-b1859a8f8071",
+      "key": "DWASHING_16k.zip",
+      "size": 102343250,
+      "checksum": "md5:7e5ee9437ce9409c5f9a779b6212a240",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/DWASHING_16k.zip/content"
+      }
+    },
+    {
+      "id": "6b13ab51-47fd-45f7-b3d5-c9494368cb21",
+      "key": "PCAFETER_16k.zip",
+      "size": 107431494,
+      "checksum": "md5:99927d148128254141a9417d051510bb",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/PCAFETER_16k.zip/content"
+      }
+    },
+    {
+      "id": "abd5dd04-bbdf-41a6-8b0a-a05dcd409d84",
+      "key": "OOFFICE_48k.zip",
+      "size": 277643831,
+      "checksum": "md5:6f87edf8a6b03f17b3f693af1754aab4",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/OOFFICE_48k.zip/content"
+      }
+    },
+    {
+      "id": "058cabdd-d870-432b-a5ed-a96cd790e2a9",
+      "key": "OOFFICE_16k.zip",
+      "size": 88995191,
+      "checksum": "md5:7b61cc2d182d5a654cb9c3101ddd4041",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/OOFFICE_16k.zip/content"
+      }
+    },
+    {
+      "id": "4701a9ff-5b4b-4a10-abb5-10ba8c52d8e0",
+      "key": "OMEETING_48k.zip",
+      "size": 253340198,
+      "checksum": "md5:eae4c54c0e441df8375a979c0e9828f6",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/OMEETING_48k.zip/content"
+      }
+    },
+    {
+      "id": "e520800f-96fe-4910-8e43-2b9108a34554",
+      "key": "OMEETING_16k.zip",
+      "size": 82703355,
+      "checksum": "md5:62f7cfe7fe6d30b7d8a215fe37c2dfd2",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/OMEETING_16k.zip/content"
+      }
+    },
+    {
+      "id": "f7fed71d-45a2-4c0f-92df-7b80f3b84070",
+      "key": "OHALLWAY_48k.zip",
+      "size": 252905617,
+      "checksum": "md5:cb9227a75d2c1342de0b6548da4bbb1b",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/OHALLWAY_48k.zip/content"
+      }
+    },
+    {
+      "id": "357d6e37-778f-4712-8f96-3dda590ca0e0",
+      "key": "DLIVING_48k.zip",
+      "size": 253978613,
+      "checksum": "md5:6ea02bb944e7e5950274f9e7d5faab4b",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/DLIVING_48k.zip/content"
+      }
+    },
+    {
+      "id": "3bcb6c63-a9fa-472d-8da6-aad3b749a35e",
+      "key": "DKITCHEN_48k.zip",
+      "size": 336992458,
+      "checksum": "md5:b4d38241fbd50d8a17f8742ca6870c10",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/DKITCHEN_48k.zip/content"
+      }
+    },
+    {
+      "id": "7141f63b-b665-44aa-8528-622ba365918d",
+      "key": "DKITCHEN_16k.zip",
+      "size": 110501049,
+      "checksum": "md5:7ffbf52d7f4699f96927846103dc8788",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/DKITCHEN_16k.zip/content"
+      }
+    },
+    {
+      "id": "185d73e6-0603-497c-8517-7dea7c512b52",
+      "key": "TMETRO_16k.zip",
+      "size": 126589090,
+      "checksum": "md5:95daf4df678e13b120e14211e6d89571",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/TMETRO_16k.zip/content"
+      }
+    },
+    {
+      "id": "60b430d3-7f83-4584-9bd8-a87ca8e30f7c",
+      "key": "scripts.zip",
+      "size": 4783,
+      "checksum": "md5:8e4cfde3e264e1a0cc1bcc24fa3f16f9",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/scripts.zip/content"
+      }
+    },
+    {
+      "id": "deedf8dc-5478-4779-ac5d-809619e68904",
+      "key": "SCAFE_48k.zip",
+      "size": 325884186,
+      "checksum": "md5:1a4ee387f1900f4b15ba219481c76556",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/SCAFE_48k.zip/content"
+      }
+    },
+    {
+      "id": "e2692d7b-d586-4910-bb99-f8897b4f9564",
+      "key": "PSTATION_48k.zip",
+      "size": 348948834,
+      "checksum": "md5:b40f603504997111b0bf7e2ce78e0594",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/PSTATION_48k.zip/content"
+      }
+    },
+    {
+      "id": "5d382aac-6386-43b2-abe2-5172bb38a3af",
+      "key": "PSTATION_16k.zip",
+      "size": 119441094,
+      "checksum": "md5:d7448009f6c2aeb6ba570375df1750a3",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/PSTATION_16k.zip/content"
+      }
+    },
+    {
+      "id": "0cfdc2fb-0443-4203-8f39-b50b69f44b9b",
+      "key": "PRESTO_48k.zip",
+      "size": 327432202,
+      "checksum": "md5:6e9fef96d78e636029fd4c5929b9cece",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/PRESTO_48k.zip/content"
+      }
+    },
+    {
+      "id": "1b9a6c22-dd5e-4c73-b9c5-de4d34c4551b",
+      "key": "TMETRO_48k.zip",
+      "size": 367513573,
+      "checksum": "md5:00d895020233f94348aafce7140d671f",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/TMETRO_48k.zip/content"
+      }
+    },
+    {
+      "id": "df8e8e82-958f-4462-be55-873be333ee47",
+      "key": "OHALLWAY_16k.zip",
+      "size": 77941854,
+      "checksum": "md5:fe918bbb0e63e73d09ba7f4843ef33f1",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/OHALLWAY_16k.zip/content"
+      }
+    },
+    {
+      "id": "437ff27c-2d64-4be8-bd6e-50992268b491",
+      "key": "NRIVER_48k.zip",
+      "size": 284560347,
+      "checksum": "md5:112c7997f19ef8f1f952fb3e066f6e1f",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/NRIVER_48k.zip/content"
+      }
+    },
+    {
+      "id": "9bf541c9-65b4-4053-bf76-bbc7dc17b206",
+      "key": "DLIVING_16k.zip",
+      "size": 80170627,
+      "checksum": "md5:46741384d9e434a0bd8b3ec1830b6052",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/DLIVING_16k.zip/content"
+      }
+    },
+    {
+      "id": "50be1e6e-f0b0-4655-a9e9-6f6bed09c896",
+      "key": "NRIVER_16k.zip",
+      "size": 98689565,
+      "checksum": "md5:54264db61d3fe073fb81f2e40e0d19b5",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/NRIVER_16k.zip/content"
+      }
+    },
+    {
+      "id": "f6139526-29c2-4014-b814-722deb4613d5",
+      "key": "NPARK_48k.zip",
+      "size": 257645848,
+      "checksum": "md5:bb90ec754ac02eede51bf80675a78cfe",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/NPARK_48k.zip/content"
+      }
+    },
+    {
+      "id": "cc98073d-5b2c-4e8e-9b45-fc4f6640f3dd",
+      "key": "DEMAND.pdf",
+      "size": 87837,
+      "checksum": "md5:a513afe131e08cdacf7c1854b174d5ab",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/DEMAND.pdf/content"
+      }
+    },
+    {
+      "id": "3e3b4686-5160-4e85-8c2d-c8746c379026",
+      "key": "NPARK_16k.zip",
+      "size": 86029332,
+      "checksum": "md5:80f1385a34d7f1705758926b57f138ce",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/NPARK_16k.zip/content"
+      }
+    },
+    {
+      "id": "e70ef50f-27d4-40f9-beee-b8befbbe8ac5",
+      "key": "NFIELD_48k.zip",
+      "size": 270538724,
+      "checksum": "md5:937eab7d3f64cea99fa377238e84c185",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/NFIELD_48k.zip/content"
+      }
+    },
+    {
+      "id": "d06ae660-ea1e-400b-a8b3-1f83fa791b1b",
+      "key": "NFIELD_16k.zip",
+      "size": 86536782,
+      "checksum": "md5:a740046c6f4e174e16f5d568aaec5024",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/NFIELD_16k.zip/content"
+      }
+    },
+    {
+      "id": "b2aaf2b5-60fd-4c55-8c36-14f1e299d578",
+      "key": "DWASHING_48k.zip",
+      "size": 306101499,
+      "checksum": "md5:ecf765f12b8d3ada7ef0ec664b8f8d73",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/DWASHING_48k.zip/content"
+      }
+    },
+    {
+      "id": "ab6b33ce-7054-42f0-888c-f9cbc124ea68",
+      "key": "SPSQUARE_16k.zip",
+      "size": 110928528,
+      "checksum": "md5:205d0e7b8fe74504a2f8d252fc414b9e",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/SPSQUARE_16k.zip/content"
+      }
+    },
+    {
+      "id": "1439784e-959b-4e33-ae11-404bf0c44afb",
+      "key": "TBUS_16k.zip",
+      "size": 128916709,
+      "checksum": "md5:706b11b0d8504f9f3b3f3211e91b3863",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/TBUS_16k.zip/content"
+      }
+    },
+    {
+      "id": "6ac8f015-5679-4e4e-b6bc-42c35d0982d0",
+      "key": "STRAFFIC_48k.zip",
+      "size": 348263839,
+      "checksum": "md5:ffbcdebb7e1c39d3d5b7920b0594e20b",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/STRAFFIC_48k.zip/content"
+      }
+    },
+    {
+      "id": "29889e44-ca4b-42be-a6b1-cc617a59b7ff",
+      "key": "TBUS_48k.zip",
+      "size": 376202003,
+      "checksum": "md5:f7d6657314d90c6f270955eaed411ddc",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/TBUS_48k.zip/content"
+      }
+    },
+    {
+      "id": "b19c846a-e771-4954-923e-9c05b73f34d9",
+      "key": "STRAFFIC_16k.zip",
+      "size": 118572691,
+      "checksum": "md5:2efa87262f272bbf9ba578088e81939c",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/STRAFFIC_16k.zip/content"
+      }
+    },
+    {
+      "id": "449f49a6-0a14-47ba-a376-ec73c6bd1244",
+      "key": "SPSQUARE_48k.zip",
+      "size": 320482248,
+      "checksum": "md5:f5fbdd5c1e03ab8c44c32ad96261ca26",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/SPSQUARE_48k.zip/content"
+      }
+    },
+    {
+      "id": "5a1295f6-f5e9-4e8c-900a-4c50f965b3ad",
+      "key": "TCAR_16k.zip",
+      "size": 130045975,
+      "checksum": "md5:4d930012796bd298932245a26189f973",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/TCAR_16k.zip/content"
+      }
+    },
+    {
+      "id": "3c3dff03-c8d9-4bcd-aed5-a4b2e961fd0c",
+      "key": "TCAR_48k.zip",
+      "size": 373520251,
+      "checksum": "md5:8550f03e8356d8054ae845e8b4b6c773",
+      "links": {
+        "self": "https://zenodo.org/api/records/1227121/files/TCAR_48k.zip/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "44869"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 391798,
+    "unique_downloads": 209567,
+    "views": 93569,
+    "unique_views": 84280,
+    "version_downloads": 391094,
+    "version_unique_downloads": 209348,
+    "version_unique_views": 84108,
+    "version_views": 93378
+  },
+  "state": "done",
+  "submitted": true
+}

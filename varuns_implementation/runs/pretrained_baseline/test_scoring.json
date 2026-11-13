@@ -1,0 +1,12 @@
+{
+  "manifest_sha256": "deab228ca582fad6a2b44cbe9d63f3bf9180e7f88d5f27bac50d4a9746aac17f",
+  "checkpoint_sha256": "58dd55996a0c759c8eb97b64bd0f6ef35b2e41090d97fafdcca9521374576212",
+  "preprocessing_sha256": "79bc258da641d113e9076e697ad54dc3891b372582a690835d5924fe3760dd82",
+  "audio_sha256": "57c23e090a5dfe60fd15896723ba943d9e8b130909c7017cd4b9ff27f217f316",
+  "input_count": 11400,
+  "dtype": "float32",
+  "batch_size": 32,
+  "completed": 11400,
+  "scores_sha256": "d9140d7b6f98e8e8a251f1abc9c755b44a51c489ab4c7f6e3e874f46a56b3b14",
+  "complete": true
+}

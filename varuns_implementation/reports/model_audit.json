@@ -1,0 +1,84 @@
+{
+  "selected_model": "rudranshiverma/audio-deepfake-detection-model/wav2vec2_seed0.pt",
+  "checkpoint_sha256": "58dd55996a0c759c8eb97b64bd0f6ef35b2e41090d97fafdcca9521374576212",
+  "strict_load": true,
+  "repeatable": true,
+  "upstream_max_abs_logit_error": 0.0,
+  "probe_utterances": [
+    "LA_D_1028589",
+    "LA_D_1002318"
+  ],
+  "probe_labels": [
+    0,
+    1
+  ],
+  "probe_logits": [
+    -12.369915962219238,
+    13.503156661987305
+  ],
+  "gradient_head_norm": 5.489809700520709e-05,
+  "gradient_last_transformer_norm": 1.3904418665333651e-05,
+  "optimizer_steps": 0,
+  "model_parameters": 94667151,
+  "device": "NVIDIA GeForce RTX 5090",
+  "gpu_memory_bytes": 34190458880,
+  "torch_version": "2.9.1+cu128",
+  "torch_cuda": "12.8",
+  "batch_size": 32,
+  "seconds_per_batch": 0.05613124533329028,
+  "inputs_per_second": 570.0924647225218,
+  "peak_gpu_memory_bytes": 2524775936,
+  "checkpoint_metadata": {
+    "model": "wav2vec2",
+    "pretrained": "facebook/wav2vec2-base",
+    "epoch": 6,
+    "seed": 0,
+    "dev_eer": 0.001171761244035579,
+    "threshold_logit": 4.28126859664917,
+    "threshold_source": "dev_eer",
+    "config": {
+      "batch_size": 14,
+      "epochs": 10,
+      "min_epochs": 4,
+      "patience": 3,
+      "lr_encoder": 1e-05,
+      "lr_head": 0.0001,
+      "weight_decay": 0.0001,
+      "warmup_fraction": 0.1,
+      "grad_clip": 1.0,
+      "class_weight": {
+        "bonafide": 0.9,
+        "spoof": 0.1
+      },
+      "rawboost": {
+        "algo": 5,
+        "N_f": 5,
+        "nBands": 5,
+        "minF": 20,
+        "maxF": 8000,
+        "minBW": 100,
+        "maxBW": 1000,
+        "minCoeff": 10,
+        "maxCoeff": 100,
+        "minG": 0,
+        "maxG": 0,
+        "minBiasLinNonLin": 5,
+        "maxBiasLinNonLin": 20,
+        "P": 10,
+        "g_sd": 2
+      },
+      "amp": true
+    },
+    "versions": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.16.1"
+    },
+    "prep_manifest_sha256": "7edc6197ce5f59bf0ab3853d3f3f95dcc466b610535520dbce0b9d2e540a285f"
+  },
+  "source_training_split": "ASVspoof 2019 LA train",
+  "source_selection_split": "ASVspoof 2019 LA dev",
+  "source_augmentation": "RawBoost algorithm 5 (convolutive plus impulsive signal-dependent noise)",
+  "historical_overlap_caveat": "Published code excludes eval from gradient training; full historical data exposure cannot be independently guaranteed.",
+  "preprocessing": "First 64000 samples; normalize valid samples by (x-mean)/sqrt(var+1e-7); right zero-padding.",
+  "noise_mixtures": "Float32 additive mixtures before normalization; no clipping, quantization, or denoising."
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "dataset": "asvspoof2019_la",
+    "name": "asvspoof2019_evaluation_plan.pdf",
+    "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/8dd50200-9778-4eae-863b-f6f3bfc21983/content",
+    "size": 6096753,
+    "checksum": "3b9efadef04332528203882c69c06d8f",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "asvspoof2019_la",
+    "name": "LA.zip",
+    "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269/content",
+    "size": 7640952520,
+    "checksum": "30c98f11d8b2bc21f2c257bfd78bb5c5",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "asvspoof2019_la",
+    "name": "README.txt",
+    "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/765597d6-633f-418a-96b0-39274a8d56c9/content",
+    "size": 13139,
+    "checksum": "2d0ded535990d68341c5369d828416de",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "asvspoof2019_la",
+    "name": "LICENSE_text.txt",
+    "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/60c7de6d-37d3-45c1-b52e-9f18b0338e47/content",
+    "size": 19941,
+    "checksum": "fba2ad2f4b0620a49306799ffea58f0d",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "demand",
+    "name": "OOFFICE_16k.zip",
+    "url": "https://zenodo.org/api/records/1227121/files/OOFFICE_16k.zip/content",
+    "size": 88995191,
+    "checksum": "7b61cc2d182d5a654cb9c3101ddd4041",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "demand",
+    "name": "DKITCHEN_16k.zip",
+    "url": "https://zenodo.org/api/records/1227121/files/DKITCHEN_16k.zip/content",
+    "size": 110501049,
+    "checksum": "7ffbf52d7f4699f96927846103dc8788",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "demand",
+    "name": "TMETRO_16k.zip",
+    "url": "https://zenodo.org/api/records/1227121/files/TMETRO_16k.zip/content",
+    "size": 126589090,
+    "checksum": "95daf4df678e13b120e14211e6d89571",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "demand",
+    "name": "DEMAND.pdf",
+    "url": "https://zenodo.org/api/records/1227121/files/DEMAND.pdf/content",
+    "size": 87837,
+    "checksum": "a513afe131e08cdacf7c1854b174d5ab",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "demand",
+    "name": "NPARK_16k.zip",
+    "url": "https://zenodo.org/api/records/1227121/files/NPARK_16k.zip/content",
+    "size": 86029332,
+    "checksum": "80f1385a34d7f1705758926b57f138ce",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "demand",
+    "name": "TBUS_16k.zip",
+    "url": "https://zenodo.org/api/records/1227121/files/TBUS_16k.zip/content",
+    "size": 128916709,
+    "checksum": "706b11b0d8504f9f3b3f3211e91b3863",
+    "algorithm": "md5"
+  },
+  {
+    "dataset": "demand",
+    "name": "STRAFFIC_16k.zip",
+    "url": "https://zenodo.org/api/records/1227121/files/STRAFFIC_16k.zip/content",
+    "size": 118572691,
+    "checksum": "2efa87262f272bbf9ba578088e81939c",
+    "algorithm": "md5"
+  }
+]

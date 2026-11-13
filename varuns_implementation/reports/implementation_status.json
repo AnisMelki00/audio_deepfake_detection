@@ -1,0 +1,6 @@
+{
+  "1_obtain_datasets": "complete",
+  "2_prepare_splits": "complete",
+  "3_verify_model": "complete",
+  "4_evaluate_baseline": "complete"
+}

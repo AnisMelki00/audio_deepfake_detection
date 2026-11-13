@@ -1,0 +1,12 @@
+{
+  "dataset": "demand",
+  "name": "NPARK_16k.zip",
+  "url": "https://zenodo.org/api/records/1227121/files/NPARK_16k.zip/content",
+  "size": 86029332,
+  "checksum": "80f1385a34d7f1705758926b57f138ce",
+  "algorithm": "md5",
+  "path": "data/downloads/demand/NPARK_16k.zip",
+  "sha256": "80e12fa245eb7c035efc9add749620aa4efbf79ab4a8c0ead76d734cc7bc3f1b",
+  "verified_at_utc": "2026-11-13T19:55:42.676624+00:00",
+  "archive_crc_verified": true
+}

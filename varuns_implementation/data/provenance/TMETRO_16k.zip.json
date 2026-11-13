@@ -1,0 +1,12 @@
+{
+  "dataset": "demand",
+  "name": "TMETRO_16k.zip",
+  "url": "https://zenodo.org/api/records/1227121/files/TMETRO_16k.zip/content",
+  "size": 126589090,
+  "checksum": "95daf4df678e13b120e14211e6d89571",
+  "algorithm": "md5",
+  "path": "data/downloads/demand/TMETRO_16k.zip",
+  "sha256": "62deb6b1fbc412139c6b1f021869988aa9fae81b2861c4b2a4f87baa5addb49a",
+  "verified_at_utc": "2026-11-13T19:57:01.798848+00:00",
+  "archive_crc_verified": true
+}

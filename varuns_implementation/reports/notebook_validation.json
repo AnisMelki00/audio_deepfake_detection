@@ -1,0 +1,10 @@
+{
+  "notebook": "notebooks/01_Inference_Walkthrough.ipynb",
+  "executed_code_cells": 10,
+  "errors": 0,
+  "figures": 3,
+  "audio_players": 4,
+  "notebook_bytes": 1668410,
+  "execution_cwd": "/home/varun/ML For Signal Processing/Project/audio_deepfake_detection",
+  "purpose": "Verify notebook after repository integration"
+}

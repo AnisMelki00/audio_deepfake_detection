@@ -1,0 +1,18 @@
+seed: 42
+validation_speaker_fraction: 0.6
+sample_rate: 16000
+target_samples: 64000
+speech_counts:
+  train: 2400
+  validation: 600
+  support: 400
+  test: 600
+seen_environments: [DKITCHEN, OOFFICE, STRAFFIC, TBUS]
+held_out_environments: [NPARK, TMETRO]
+snr_db: [20, 10, 0]
+noise_channel: ch01.wav
+crop_policy: first
+threshold_rule: maximize_weighted_validation_spoof_f1
+validation_clean_total_weight: 0.5
+model_candidate: caa-speech-detection-asvspoof2019/wav2vec2-v2-unfrozen
+alternative_model: rudranshiverma/audio-deepfake-detection-model

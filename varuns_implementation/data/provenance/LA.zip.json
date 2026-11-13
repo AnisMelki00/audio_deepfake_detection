@@ -1,0 +1,12 @@
+{
+  "dataset": "asvspoof2019_la",
+  "name": "LA.zip",
+  "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/a9f87c35-f055-4015-80e2-2fdff0d46269/content",
+  "size": 7640952520,
+  "checksum": "30c98f11d8b2bc21f2c257bfd78bb5c5",
+  "algorithm": "md5",
+  "path": "data/downloads/asvspoof2019_la/LA.zip",
+  "sha256": "208a7e4e3913f8c75ae1afd19bf32a5b29ae68435e9e30e23e5e98b6a155e4ec",
+  "verified_at_utc": "2026-11-13T19:55:36.716956+00:00",
+  "archive_crc_verified": true
+}

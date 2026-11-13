@@ -1,0 +1,12 @@
+{
+  "dataset": "asvspoof2019_la",
+  "name": "asvspoof2019_evaluation_plan.pdf",
+  "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/8dd50200-9778-4eae-863b-f6f3bfc21983/content",
+  "size": 6096753,
+  "checksum": "3b9efadef04332528203882c69c06d8f",
+  "algorithm": "md5",
+  "path": "data/downloads/asvspoof2019_la/asvspoof2019_evaluation_plan.pdf",
+  "sha256": "523f19e30a6c8a332567b327a992d6cb82a15e1cde3087c7fac5a7d159cc0747",
+  "verified_at_utc": "2026-11-13T19:55:01.651321+00:00",
+  "archive_crc_verified": false
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "asvspoof2019_la",
+  "name": "README.txt",
+  "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/765597d6-633f-418a-96b0-39274a8d56c9/content",
+  "size": 13139,
+  "checksum": "2d0ded535990d68341c5369d828416de",
+  "algorithm": "md5",
+  "path": "data/downloads/asvspoof2019_la/README.txt",
+  "sha256": "aa72c9527424585688697d18d51dfcab1828040e48d2aed5d12f190333935207",
+  "verified_at_utc": "2026-11-13T19:55:01.642167+00:00",
+  "archive_crc_verified": false
+}

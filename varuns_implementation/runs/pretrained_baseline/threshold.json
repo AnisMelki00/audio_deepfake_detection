@@ -1,0 +1,11 @@
+{
+  "threshold_logit": 5.0053277015686035,
+  "threshold_sigmoid": 0.9933424750107248,
+  "weighted_validation_f1": 0.982009100455022,
+  "fitted_on": "validation_only",
+  "clean_total_weight": 0.5,
+  "seen_noise_total_weight": 0.5,
+  "tie_rule": "nearest zero logit, then lower threshold",
+  "scores_sha256": "b0f47dc62d0de69e76a96a38f3f62fd21476c84ceaddfbbba8935c4d18043937",
+  "held_out_noise_used": false
+}

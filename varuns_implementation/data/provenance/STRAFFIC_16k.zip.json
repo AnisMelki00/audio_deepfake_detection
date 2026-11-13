@@ -1,0 +1,12 @@
+{
+  "dataset": "demand",
+  "name": "STRAFFIC_16k.zip",
+  "url": "https://zenodo.org/api/records/1227121/files/STRAFFIC_16k.zip/content",
+  "size": 118572691,
+  "checksum": "2efa87262f272bbf9ba578088e81939c",
+  "algorithm": "md5",
+  "path": "data/downloads/demand/STRAFFIC_16k.zip",
+  "sha256": "2df9b444afb3b789df92d96cb6f58a50653cdbbbe7e7e74fcd9de2af6385fbea",
+  "verified_at_utc": "2026-11-13T19:57:59.768031+00:00",
+  "archive_crc_verified": true
+}

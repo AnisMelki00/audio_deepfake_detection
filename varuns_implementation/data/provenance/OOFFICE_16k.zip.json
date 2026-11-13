@@ -1,0 +1,12 @@
+{
+  "dataset": "demand",
+  "name": "OOFFICE_16k.zip",
+  "url": "https://zenodo.org/api/records/1227121/files/OOFFICE_16k.zip/content",
+  "size": 88995191,
+  "checksum": "7b61cc2d182d5a654cb9c3101ddd4041",
+  "algorithm": "md5",
+  "path": "data/downloads/demand/OOFFICE_16k.zip",
+  "sha256": "7570c952f621990d0d71b8398107d9a78066254f883a5569abec9c233ffda358",
+  "verified_at_utc": "2026-11-13T19:55:02.252207+00:00",
+  "archive_crc_verified": true
+}
