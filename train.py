@@ -60,11 +60,11 @@ class Trainer:
         self.exp_name = exp_name
         self.use_amp = device == "cuda"             # float16 sur GPU
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.use_amp)
-                                                       
+
         self.criterion = self.build_loss()
         self.use_lora = use_lora
         self.optimizer = self.build_optimizer()
-                
+
         steps_per_epoch = min(
             len(self.train_loader),
             self.max_train_steps
@@ -126,8 +126,8 @@ class Trainer:
         self.model.train()
         total_loss, n = 0.0, 0
         bar = tqdm(self.train_loader, desc=f"epoch {epoch} [train]", leave=False)
-        
-       
+
+
         for step, (x, y, _) in enumerate(bar):
             if self.max_train_steps and step >= self.max_train_steps:
                 break
@@ -140,7 +140,7 @@ class Trainer:
                 loss = self.criterion(logits.float(), y)
 
             # 3. calculer les gradients  4. corriger les poids
-            
+
             self.optimizer.zero_grad(set_to_none=True)
             self.scaler.scale(loss).backward()
             self.scaler.unscale_(self.optimizer)

@@ -1,4 +1,4 @@
-# fine tune model with 
+# fine tune model with
 
 """run.py : lance l'entraînement (baseline ou LoRA)."""
 import os
@@ -6,7 +6,7 @@ import torch
 
 import config as C
 from model import SpoofDetector, count_params
-from train import Trainer, set_seed 
+from train import Trainer, set_seed
 import random, numpy as np, torch
 from IPython.display import Audio, display
 from config import NOISE_DIR, SR
