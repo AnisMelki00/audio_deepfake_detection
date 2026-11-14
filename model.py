@@ -22,6 +22,8 @@ class SpoofDetector(nn.Module):
             id2label={v: k for k, v in LABEL2ID.items()},
             use_weighted_layer_sum=weighted_layers,   # combiner toutes les couches ?
         )
+        self.net.config.layerdrop = 0.0
+        self.net.wav2vec2.config.layerdrop = 0.0      # desactive layers drop
         self.net.freeze_feature_encoder()             # on gèle le CNN du début
         if freeze_ssl:
             self.net.freeze_base_model()              # option : tout geler sauf la tête
