@@ -104,6 +104,16 @@ def main():
     assert not set(train.target) & set(DEV_UNKNOWN + TEST_UNKNOWN)
     assert not set(DEV_UNKNOWN) & set(TEST_UNKNOWN)
     names = list(splits)
+    #-------------------
+    meta["source_id"] = meta.filename.str.split("-").str[1]
+
+    train_sources = set(train.source_id)
+    dev_sources = set(dev.source_id)
+
+    common_src = train_sources & dev_sources
+
+    print("Sources communes :", common_src)
+    #--------------------
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             common = set(splits[a].filename) & set(splits[b].filename)
