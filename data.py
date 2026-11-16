@@ -1,49 +1,60 @@
-
 """
 data.py : tout ce qui fournit les données au modèle.
 
 Parcours d'un exemple :
-  ligne du protocole -> fichier audio -> 4 s -> (+ bruit) -> tenseur
+  ligne du CSV -> fichier audio -> 4 s -> (+ bruit) -> tenseur
 Les DataLoaders regroupent ensuite les exemples en batchs.
+
+Fichiers lus (créés par make_asvspoof_splits.py et make_noise_splits.py) :
+  SPLIT_DIR/asv_{train,dev,test}.csv
+  NOISE_SPLIT_DIR/noise_{train,dev,test}.csv   (colonne type : connu / inconnu)
+
+Conditions d'évaluation (dev et test) :
+  clean          : sans bruit
+  noisy_known    : bruits de types vus à l'entraînement (autres enregistrements)
+  noisy_unknown  : bruits de types jamais vus
+Pour le dev et le test, tout est figé : un même fichier reçoit toujours le même
+bruit, au même endroit, au même SNR (choisi parmi SNR_LEVELS).
 """
-import glob
 import os
 import random
 import zlib
 from collections import Counter
+from math import gcd
 
 import numpy as np
+import pandas as pd
 import soundfile as sf
 import torch
+from scipy.signal import resample_poly
 from torch.utils.data import DataLoader, Dataset
 
-from config import AUDIO_DIRS, LABEL2ID, MAX_LEN, NOISE_DIR, PROTOCOLS, SEED, SR
+from config import LABEL2ID, MAX_LEN, NOISE_SPLIT_DIR, SEED, SNR_LEVELS, SPLIT_DIR, SR
+
+EVAL_CONDITIONS = ("clean", "noisy_known", "noisy_unknown")
 
 
 # ======================================================================
-# 1. PROTOCOLE : quels fichiers, avec quels labels
+# 1. LISTES DE FICHIERS : lues dans les CSV de découpage
 # ======================================================================
 def load_split(split):
-    """Lit le protocole CM d'un split -> liste de dicts."""
-    samples, missing = [], 0
-    with open(PROTOCOLS[split]) as f:
-        for line in f:
-            parts = line.split()
-            if len(parts) != 5 or parts[4] not in LABEL2ID:
-                continue
-            speaker, utt, _, attack, label = parts
-            path = f"{AUDIO_DIRS[split]}/{utt}.flac"
-            if not os.path.exists(path):
-                missing += 1
-                continue
-            samples.append({"path": path, "label": LABEL2ID[label],
-                            "attack": attack, "speaker": speaker, "utt": utt})
-    print(f"{split}: {len(samples)} exemples, audio manquant : {missing}")
+    """Lit SPLIT_DIR/asv_{split}.csv -> liste de dicts."""
+    df = pd.read_csv(os.path.join(SPLIT_DIR, f"asv_{split}.csv"))
+    exists = df.path.map(os.path.exists)
+    if not exists.all():
+        print(f"{split}: {(~exists).sum()} fichiers audio introuvables, ignorés")
+        df = df[exists]
+    samples = [{"path": r.path, "label": LABEL2ID[r.label], "attack": r.attack,
+                "attack_type": r.attack_type, "speaker": r.speaker, "utt": r.utt}
+               for r in df.itertuples()]
+    print(f"{split}: {len(samples)} exemples | "
+          f"{dict(Counter(s['attack_type'] for s in samples))}")
     return samples
 
 
 def balanced_subset(samples, spoof_per_attack, seed=SEED):
-    """Tous les bonafide + au plus `spoof_per_attack` spoof par attaque."""
+    """Tous les bonafide + au plus `spoof_per_attack` spoof par attaque.
+    Sert pour le train ; le dev et le test sont déjà réduits dans leurs CSV."""
     rng = random.Random(seed)
     bona = [s for s in samples if s["label"] == LABEL2ID["bonafide"]]
     by_attack = {}
@@ -59,15 +70,35 @@ def balanced_subset(samples, spoof_per_attack, seed=SEED):
     return subset
 
 
+def noise_files(split, noise_type=None):
+    """Chemins des bruits de NOISE_SPLIT_DIR/noise_{split}.csv, filtrés par type."""
+    df = pd.read_csv(os.path.join(NOISE_SPLIT_DIR, f"noise_{split}.csv"))
+    if noise_type is not None:
+        df = df[df.type == noise_type]
+    assert len(df), f"aucun bruit '{noise_type}' dans noise_{split}.csv"
+    return df.path.tolist()
+
+
 # ======================================================================
 # 2. AUDIO : lire un fichier et le mettre à longueur fixe
 # ======================================================================
 def load_audio(path):
-    """Lit un fichier -> np.float32 mono, sans rééchantillonner."""
+    """Parole : np.float32 mono, déjà à SR (ASVspoof est en 16 kHz)."""
     x, sr = sf.read(path, dtype="float32")
     if x.ndim > 1:
         x = x.mean(axis=1)
     assert sr == SR, f"{path} : {sr} Hz au lieu de {SR} Hz"
+    return x
+
+
+def load_noise(path):
+    """Bruit : np.float32 mono, rééchantillonné à SR (ESC-50 est en 44,1 kHz)."""
+    x, sr = sf.read(path, dtype="float32")
+    if x.ndim > 1:
+        x = x.mean(axis=1)
+    if sr != SR:
+        g = gcd(SR, sr)
+        x = resample_poly(x, SR // g, sr // g).astype(np.float32)
     return x
 
 
@@ -103,31 +134,38 @@ def stable_key(text):
     return zlib.crc32(text.encode())
 
 
+def fixed_snr(utt):
+    """SNR figé d'un fichier du dev/test : réparti à parts ≈ égales sur SNR_LEVELS.
+    Le même fichier a le même SNR en bruit connu et en bruit inconnu."""
+    return SNR_LEVELS[stable_key(utt + "|snr") % len(SNR_LEVELS)]
+
+
 class BackgroundNoise:
     """Bruits chargés une fois en mémoire. Deux modes : aléatoire et fixe."""
     MIN_POWER = 1e-6
 
-    def __init__(self, noise_dir, snr_range=(0.0, 20.0), p=0.8):
-        self.files = sorted(glob.glob(f"{noise_dir}/*/*.wav"))
-        assert self.files, f"aucun bruit dans {noise_dir}"
-        self.noises = [load_audio(f) for f in self.files]
+    def __init__(self, files, snr_range=(0.0, 20.0), p=0.8, name=""):
+        assert files, "liste de bruits vide"
+        self.files = list(files)
+        self.noises = [load_noise(f) for f in self.files]
         self.snr_range, self.p = snr_range, p
-        print(f"{len(self.files)} bruits chargés depuis {noise_dir}")
+        print(f"{len(self.files)} bruits chargés ({name})")
 
     def _draw_noise(self, n, rng):
-        """Un bruit et un morceau de longueur n, en évitant les morceaux muets."""
+        """Un bruit et un morceau de longueur n, en évitant les morceaux muets.
+        Renvoie (morceau, indice du bruit) ou (None, None)."""
         for _ in range(5):
-            noise = self.noises[rng.randrange(len(self.noises))]
-            noise = pad_or_crop(noise, n, rng)
+            idx = rng.randrange(len(self.noises))
+            noise = pad_or_crop(self.noises[idx], n, rng)
             if power(noise) > self.MIN_POWER:
-                return noise
-        return None
+                return noise, idx
+        return None, None
 
     def random(self, speech):
         """ENTRAÎNEMENT : tout au hasard ; une part (1 - p) reste propre."""
         if random.random() > self.p:
             return speech
-        noise = self._draw_noise(len(speech), random)
+        noise, _ = self._draw_noise(len(speech), random)
         if noise is None:
             return speech
         return mix_at_snr(speech, noise, random.uniform(*self.snr_range))
@@ -135,10 +173,17 @@ class BackgroundNoise:
     def fixed(self, speech, key, snr_db, seed=SEED):
         """VALIDATION / TEST : même clé -> toujours le même bruit et le même morceau."""
         rng = random.Random(seed + key)
-        noise = self._draw_noise(len(speech), rng)
+        noise, _ = self._draw_noise(len(speech), rng)
         if noise is None:
             return speech
         return mix_at_snr(speech, noise, snr_db)
+
+    def recipe(self, utt, n=MAX_LEN, seed=SEED):
+        """Quel bruit un fichier du dev/test reçoit : (fichier de bruit, SNR).
+        Sert à documenter le dev/test et à calculer l'EER par SNR."""
+        rng = random.Random(seed + stable_key(utt))
+        _, idx = self._draw_noise(n, rng)
+        return (self.files[idx] if idx is not None else None), fixed_snr(utt)
 
 
 # ======================================================================
@@ -148,15 +193,14 @@ class ASVspoofDataset(Dataset):
     """
     mode="train" : découpe au hasard + bruit aléatoire (si noise est donné)
     mode="clean" : découpe au début, pas de bruit
-    mode="noisy" : découpe au début + bruit fixe à snr_db
+    mode="noisy" : découpe au début + bruit fixe, au SNR figé du fichier
     """
 
-    def __init__(self, samples, mode, noise=None, snr_db=None):
+    def __init__(self, samples, mode, noise=None):
         assert mode in ("train", "clean", "noisy")
         if mode == "noisy":
-            assert noise is not None and snr_db is not None
-        self.samples, self.mode = samples, mode
-        self.noise, self.snr_db = noise, snr_db
+            assert noise is not None
+        self.samples, self.mode, self.noise = samples, mode, noise
 
     def __len__(self):
         return len(self.samples)
@@ -171,7 +215,7 @@ class ASVspoofDataset(Dataset):
         else:
             x = pad_or_crop(x, MAX_LEN)
             if self.mode == "noisy":
-                x = self.noise.fixed(x, stable_key(s["utt"]), self.snr_db)
+                x = self.noise.fixed(x, stable_key(s["utt"]), fixed_snr(s["utt"]))
         return torch.from_numpy(np.ascontiguousarray(x)), s["label"], s["utt"]
 
 
@@ -185,29 +229,61 @@ def seed_worker(worker_id):
     np.random.seed(seed)
 
 
+def _common(batch_size, num_workers):
+    return dict(batch_size=batch_size, num_workers=num_workers,
+                pin_memory=torch.cuda.is_available(), worker_init_fn=seed_worker)
+
+
+def eval_loaders(split, batch_size=16, num_workers=2):
+    """Les 3 conditions d'évaluation d'un split ('dev' ou 'test') :
+    {'clean': ..., 'noisy_known': ..., 'noisy_unknown': ...}."""
+    samples = load_split(split)
+    noises = {"known": BackgroundNoise(noise_files(split, "connu"), name=f"{split} connus"),
+              "unknown": BackgroundNoise(noise_files(split, "inconnu"), name=f"{split} inconnus")}
+    common = _common(batch_size, num_workers)
+    return {
+        "clean": DataLoader(ASVspoofDataset(samples, "clean"), shuffle=False, **common),
+        "noisy_known": DataLoader(ASVspoofDataset(samples, "noisy", noises["known"]),
+                                  shuffle=False, **common),
+        "noisy_unknown": DataLoader(ASVspoofDataset(samples, "noisy", noises["unknown"]),
+                                    shuffle=False, **common),
+    }
+
+
 def get_loaders(batch_size=16, num_workers=2, snr_range=(0.0, 20.0), p=0.8,
-                val_snr=10.0, train_spoof_per_attack=None, dev_spoof_per_attack=None):
-    """Renvoie (train_loader, dev_clean_loader, dev_noisy_loader)."""
-    train, dev = load_split("train"), load_split("dev")
+                train_spoof_per_attack=None):
+    """Renvoie (train_loader, dev_loaders), dev_loaders = dict des 3 conditions.
+    Le test n'est PAS chargé ici : utiliser eval_loaders("test") à la toute fin."""
+    train = load_split("train")
     if train_spoof_per_attack:
         train = balanced_subset(train, train_spoof_per_attack)
-    if dev_spoof_per_attack:
-        dev = balanced_subset(dev, dev_spoof_per_attack)
 
-    noise_train = BackgroundNoise(f"{NOISE_DIR}/train", snr_range, p)
-    noise_val = BackgroundNoise(f"{NOISE_DIR}/val")
+    noise_train = BackgroundNoise(noise_files("train"), snr_range, p, name="train")
 
     g = torch.Generator()
     g.manual_seed(SEED)
-    common = dict(batch_size=batch_size, num_workers=num_workers,
-                  pin_memory=torch.cuda.is_available(), worker_init_fn=seed_worker)
-
     train_loader = DataLoader(ASVspoofDataset(train, "train", noise_train),
-                              shuffle=True, drop_last=True, generator=g, **common)
-    dev_clean_loader = DataLoader(ASVspoofDataset(dev, "clean"), shuffle=False, **common)
-    dev_noisy_loader = DataLoader(ASVspoofDataset(dev, "noisy", noise_val, val_snr),
-                                  shuffle=False, **common)
-    return train_loader, dev_clean_loader, dev_noisy_loader
+                              shuffle=True, drop_last=True, generator=g,
+                              **_common(batch_size, num_workers))
+    dev_loaders = eval_loaders("dev", batch_size, num_workers)
+    return train_loader, dev_loaders
+
+
+def export_recipe(split, out_csv):
+    """Écrit, pour chaque fichier du split, le bruit reçu et le SNR, dans les 2 conditions
+    bruitées. Pour documenter le dev/test et calculer l'EER par SNR ou par type de bruit."""
+    samples = load_split(split)
+    rows = []
+    for noise_type in ("connu", "inconnu"):
+        bank = BackgroundNoise(noise_files(split, noise_type), name=f"{split} {noise_type}s")
+        for s in samples:
+            nf, snr = bank.recipe(s["utt"])
+            rows.append({"utt": s["utt"], "label": s["label"], "attack": s["attack"],
+                         "attack_type": s["attack_type"], "noise_type": noise_type,
+                         "noise_file": os.path.basename(nf) if nf else None, "snr": snr})
+    df = pd.DataFrame(rows)
+    df.to_csv(out_csv, index=False)
+    return df
 
 
 # ======================================================================
@@ -215,26 +291,29 @@ def get_loaders(batch_size=16, num_workers=2, snr_range=(0.0, 20.0), p=0.8,
 # ======================================================================
 if __name__ == "__main__":
     import time
-    from config import DEV_SPOOF_PER_ATTACK, TRAIN_SPOOF_PER_ATTACK
+    from config import OUT_DIR, TRAIN_SPOOF_PER_ATTACK
 
-    train_loader, dev_clean, dev_noisy = get_loaders(
-        batch_size=8,
-        train_spoof_per_attack=TRAIN_SPOOF_PER_ATTACK,
-        dev_spoof_per_attack=DEV_SPOOF_PER_ATTACK)
+    train_loader, dev = get_loaders(batch_size=8,
+                                    train_spoof_per_attack=TRAIN_SPOOF_PER_ATTACK)
 
     print("\ntrain :", Counter(s["attack"] for s in train_loader.dataset.samples))
-    print("dev   :", Counter(s["attack"] for s in dev_clean.dataset.samples))
+    print("dev   :", Counter(s["attack"] for s in dev["clean"].dataset.samples))
 
     t = time.time()
     x, y, utt = next(iter(train_loader))
     print(f"\nbatch train : x {tuple(x.shape)} {x.dtype} | y {y.tolist()} "
           f"| {time.time() - t:.1f} s")
 
-    xc, _, u1 = next(iter(dev_clean))
-    xn, _, u2 = next(iter(dev_noisy))
-    assert u1 == u2, "dev propre et dev bruité doivent avoir les mêmes fichiers"
-    snr = 10 * np.log10(power(xc[0].numpy()) / power((xn[0] - xc[0]).numpy()))
-    print(f"dev : mêmes fichiers ✓ | SNR mesuré sur le 1er exemple : {snr:.1f} dB")
+    xc, _, u1 = next(iter(dev["clean"]))
+    for cond in ("noisy_known", "noisy_unknown"):
+        xn, _, u2 = next(iter(dev[cond]))
+        assert u1 == u2, "toutes les conditions du dev doivent avoir les mêmes fichiers"
+        snr = 10 * np.log10(power(xc[0].numpy()) / power((xn[0] - xc[0]).numpy()))
+        xn2, _, _ = next(iter(dev[cond]))
+        print(f"{cond:13s} : SNR visé {fixed_snr(u1[0])} dB, mesuré {snr:.1f} dB | "
+              f"identique à chaque passage : {torch.equal(xn, xn2)}")
 
-    xn2, _, _ = next(iter(dev_noisy))
-    print("dev bruité identique à chaque passage :", torch.equal(xn, xn2))
+    os.makedirs(OUT_DIR, exist_ok=True)
+    rec = export_recipe("dev", os.path.join(OUT_DIR, "dev_noisy_recipe.csv"))
+    print("\nrépartition des SNR (dev) :")
+    print(pd.crosstab(rec.label, rec.snr, normalize="index").round(2))
