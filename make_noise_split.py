@@ -19,7 +19,7 @@ Utilisation sur Kaggle : adapter ESC50_ROOT, puis
   !python make_noise_splits.py
 """
 import os
-
+from IPython.display import display
 import numpy as np
 import pandas as pd
 from config import NOISE_SPLIT_DIR
@@ -87,7 +87,7 @@ def main():
         print("Mesure des silences…")
         meta["active_ratio"] = meta.path.map(active_ratio).round(3)
     pd.set_option("display.max_columns", None)
-    display(meta)
+    display(meta.head())
 
 
     known = meta.target.isin(KNOWN)
