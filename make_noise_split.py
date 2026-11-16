@@ -86,6 +86,7 @@ def main():
     if CHECK_SILENCE:
         print("Mesure des silences…")
         meta["active_ratio"] = meta.path.map(active_ratio).round(3)
+    print(meta.head())
 
     known = meta.target.isin(KNOWN)
     train = meta[known & meta.fold.isin(TRAIN_FOLDS)].assign(type="connu")
@@ -105,15 +106,7 @@ def main():
     assert not set(DEV_UNKNOWN) & set(TEST_UNKNOWN)
     names = list(splits)
     #-------------------
-    meta["source_id"] = meta.filename.str.split("-").str[1]
 
-    train_sources = set(train.source_id)
-    dev_sources = set(dev.source_id)
-
-    common_src = train_sources & dev_sources
-
-    print("Sources communes :", common_src)
-    #--------------------
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             common = set(splits[a].filename) & set(splits[b].filename)
