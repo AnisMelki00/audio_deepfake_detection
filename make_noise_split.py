@@ -86,10 +86,6 @@ def main():
     if CHECK_SILENCE:
         print("Mesure des silences…")
         meta["active_ratio"] = meta.path.map(active_ratio).round(3)
-    pd.set_option("display.max_columns", None)
-    display(meta.head())
-
-
     known = meta.target.isin(KNOWN)
     train = meta[known & meta.fold.isin(TRAIN_FOLDS)].assign(type="connu")
     dev = pd.concat([
@@ -115,8 +111,8 @@ def main():
             assert not common, f"{len(common)} fichiers communs entre {a} et {b}"
             # un même enregistrement source ne doit pas être coupé entre deux splits
             common_src = set(splits[a].src_file) & set(splits[b].src_file)
-            print(splits[a][['src_file']==commom_src])
-            print(splits[b][['src_file']==commom_src])
+            print(splits[a][['src_file']==common_src])
+            print(splits[b][['src_file']==common_src])
             assert not common_src, f"enregistrements sources communs entre {a} et {b}"
 
     # ------------------------------------------------------------ sauvegarde
