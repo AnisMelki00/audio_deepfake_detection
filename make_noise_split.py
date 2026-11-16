@@ -110,7 +110,7 @@ def main():
             assert not common, f"{len(common)} fichiers communs entre {a} et {b}"
             # un même enregistrement source ne doit pas être coupé entre deux splits
             common_src = set(splits[a].src_file) & set(splits[b].src_file)
-            print(common_src,len(common_src)
+            print(common_src,len(common_src))
             print(splits[a].src_file)
             print(splits[b].src_file)
 
