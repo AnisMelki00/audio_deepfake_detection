@@ -22,10 +22,10 @@ import os
 
 import numpy as np
 import pandas as pd
-
+from config import NOISE_SPLIT_DIR
 # ---------------------------------------------------------------- paramètres
-ESC50_ROOT = "/kaggle/input/esc50/ESC-50-master"   # dossier qui contient audio/ et meta/
-OUT_DIR = "/kaggle/working/noise_splits"
+ESC50_ROOT = "/kaggle/input/datasets/anismelki/esc-50-master/ESC-50-master"   # dossier qui contient audio/ et meta/
+OUT_DIR = NOISE_SPLIT_DIR
 
 SEED = 42                          # même seed -> même tirage des classes à chaque exécution
 N_TRAIN, N_DEV, N_TEST = 5, 2, 3   # classes par grande catégorie (50 % / 20 % / 30 %)
