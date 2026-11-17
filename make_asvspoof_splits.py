@@ -25,10 +25,10 @@ import os
 
 import numpy as np
 import pandas as pd
-
+from config import SPLIT_DIR
 # ---------------------------------------------------------------- paramètres
-ASV_ROOT = "/kaggle/input/asvpoof-2019-dataset/LA"   # dossier qui contient les protocoles et les flac
-OUT_DIR = "/kaggle/working/asv_splits"
+ASV_ROOT = "/kaggle/input/datasets/awsaf49/asvpoof-2019-dataset/LA/LA"   # dossier qui contient les protocoles et les flac
+OUT_DIR = SPLIT_DIR
 SEED = 42
 
 DEV_UNKNOWN = ["A07", "A13", "A17"]                                  # 1 TTS, 1 hybride, 1 VC
