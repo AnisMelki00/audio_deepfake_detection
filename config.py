@@ -28,6 +28,9 @@ else:
     SEARCH_DIR = "/content"
     OUT_DIR = "/content/outputs"
 
+if "COLAB_RELEASE_TAG" in os.environ and not os.path.exists("/content/ESC-50"):
+    !git clone -q https://github.com/karolpiczak/ESC-50.git /content/ESC-50
+
 # .../LA/ASVspoof2019_LA_cm_protocols/<fichier> -> remonter 2 fois = LA
 LA_ROOT = find_parent(SEARCH_DIR, "ASVspoof2019.LA.cm.train.trn.txt", 2)
 # .../ESC-50-master/meta/esc50.csv            -> remonter 2 fois = ESC-50-master
@@ -37,7 +40,6 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 # ---------- 3. Chemins ASVspoof ----------
 PROTO_DIR = f"{LA_ROOT}/ASVspoof2019_LA_cm_protocols" if LA_ROOT else None
-
 
 # ---------- 4. Paramètres audio ----------
 SR = 16000          # fréquence d'échantillonnage
@@ -51,8 +53,8 @@ FREEZE_SSL = False
 GRAD_CLIP = 1.0
 PATIENCE = 3
 WARMUP_STEPS = 0.1
-SPLIT_DIR       = "/kaggle/input/<ton-dataset>/asv_splits"      # adapte
-NOISE_SPLIT_DIR = "/kaggle/input/<ton-dataset>/noise_splits"    # adapte
+SPLIT_DIR       = os.path.join(SEARCH_DIR,"/asv_splits")      # adapte
+NOISE_SPLIT_DIR = os.path.join(SEARCH_DIR,"/noise_splits")    # adapte
 SNR_LEVELS      = [0, 5, 10, 15, 20]
 DEV_WEIGHTS     = {"clean": 0.4, "noisy_known": 0.3, "noisy_unknown": 0.3}
 
