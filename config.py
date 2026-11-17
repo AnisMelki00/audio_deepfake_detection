@@ -28,9 +28,6 @@ else:
     SEARCH_DIR = "/content"
     OUT_DIR = "/content/outputs"
 
-if "COLAB_RELEASE_TAG" in os.environ and not os.path.exists("/content/ESC-50"):
-    !git clone -q https://github.com/karolpiczak/ESC-50.git /content/ESC-50
-
 # .../LA/ASVspoof2019_LA_cm_protocols/<fichier> -> remonter 2 fois = LA
 LA_ROOT = find_parent(SEARCH_DIR, "ASVspoof2019.LA.cm.train.trn.txt", 2)
 # .../ESC-50-master/meta/esc50.csv            -> remonter 2 fois = ESC-50-master
