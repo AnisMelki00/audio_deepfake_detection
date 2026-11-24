@@ -186,7 +186,9 @@ class Trainer:
     @staticmethod
     def compute_eer(scores, labels, positive_label=BONA):
         """EER en % et seuil correspondant.
-        scores : grand = ressemble à `positive_label` (ici : bonafide)."""
+        scores : grand = ressemble à `positive_label` (ici : bonafide).
+        score_inconnue is the score for unseeen audio with known and unknowun noise
+        """
         y = (np.asarray(labels) == positive_label).astype(int)
         if y.min() == y.max():                        # une seule classe : EER non défini
             return float("nan"), float("nan")
@@ -209,7 +211,10 @@ class Trainer:
                 keep = (types == "bonafide") | (types == t)  # EER = bonafide vs spoofs de ce type
                 m[f"eer_{cond}_{t}"], _ = self.compute_eer(s[keep], y[keep])
 
+
         m["score"] = sum(w * m[f"eer_{cond}"] for cond, w in C.DEV_WEIGHTS.items())
+        m["score_inconnue"] = (m['eer_clean_inconnue']+ m['eer_noisy_known_inconnue'] + m['eer_noisy_unknown_inconnue'])/3
+
         return m
 
     # ------------------------------------------------------------------
@@ -251,9 +256,9 @@ class Trainer:
             train_loss = self.train_one_epoch(epoch)
             metrics = self.compute_metrics(epoch)
 
-            improved = metrics["score"] < self.best_score
+            improved = metrics["score_inconnue"] < self.best_score
             if improved:
-                self.best_score = metrics["score"]
+                self.best_score = metrics["score_inconnue"]
                 self.save_model(epoch, metrics)
                 no_progress = 0
             else:
@@ -266,7 +271,7 @@ class Trainer:
                   + " | ".join(f"{c} {metrics[f'eer_{c}']:5.2f}% "
                                f"(inc. {metrics[f'eer_{c}_inconnue']:5.2f}%)"
                                for c in self.dev_loaders)
-                  + f" | score {metrics['score']:5.2f} {'★' if improved else ''}"
+                  + f" | score {metrics['score_inconnue']:5.2f} {'★' if improved else ''}"
                   + f" | {minutes:.1f} min")
 
             if no_progress >= C.PATIENCE:
