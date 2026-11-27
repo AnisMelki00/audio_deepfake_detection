@@ -1,7 +1,6 @@
 
 """
 test_metrics.py : métriques et figures du TEST à partir des scores de run_test.py.
-Pas de modèle, pas de GPU, pas de torch : quelques secondes sur CPU.
 
 Entrées (dans --dir) :
   scores_test.csv : scores écrits par run_test.py
