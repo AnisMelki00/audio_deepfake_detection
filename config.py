@@ -66,6 +66,5 @@ LABEL2ID = {"bonafide": 0, "spoof": 1}
 TRAIN_SPOOF_PER_ATTACK = 1000   # spoof gardés par attaque dans le train
 DEV_SPOOF_PER_ATTACK = 500      # spoof gardés par attaque dans le dev
 # ---------- Modèle ----------
-np.random.seed(SEED)
-TENSOR = np.random.rand(MAX_LEN).astype(np.float32)
+SSL_MODEL = "facebook/wav2vec2-xls-r-300m"
 # ---------- 6. Vérification (seulement avec "python config.py") ----------
