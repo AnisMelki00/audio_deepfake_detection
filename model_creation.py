@@ -14,12 +14,12 @@ import config as C
 from data import ASVspoofDataset, eval_loaders, load_split
 from model import SpoofDetector, count_params
 from train import Trainer, set_seed
-
+from transformers import AutoFeatureExtractor
 # ---------- checkpoint à évaluer : un nom de fichier (cherché dans /kaggle/input) ou un chemin ----------
 DEFAULT_CKPT = "best_model_lora_alpha_4_all_attn_ff.pt"
 SEARCH_ROOTS = ["/kaggle/input", "/kaggle/working", "/content"]
 N_LAYERS = 24   # XLS-R 300M
-
+out_dir= "/kaggle/working/outputs"
 
 def find_checkpoint(name_or_path):
     """Chemin existant -> tel quel. Sinon cherche ce nom de fichier (.pt ajouté si absent)
@@ -148,13 +148,9 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     model, lora = load_model(ckpt, exp_name, device)
-    torch.manual_seed(C.SEED)
-    test = torch.rand(2,MAX_LEN).to(device)
-    with torch.no_grad():
-      logit1 = model(test)
-      merged = model.merge_and_unload()
-      logit2 = merged(test)
-    print((logit1 - logit2).abs().max().item())
+    merged = model.merge_and_unload()
+    merged.net.save_pretrained(C.OUT_DIR)
+    AutoFeatureExtractor(C.SSL_MODEL).save_pretrained(C.OUT_DIR)
 
 
 if __name__ == "__main__":
