@@ -150,7 +150,7 @@ def main():
     model, lora = load_model(ckpt, exp_name, device)
     merged = model.merge_and_unload()
     merged.net.save_pretrained(C.OUT_DIR)
-    AutoFeatureExtractor(C.SSL_MODEL).save_pretrained(C.OUT_DIR)
+    AutoFeatureExtractor.from_pretrained(C.SSL_MODEL).save_pretrained(C.OUT_DIR)
 
 
 if __name__ == "__main__":
