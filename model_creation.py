@@ -156,16 +156,15 @@ def main():
     with torch.no_grad():
         merged.eval().to(device)
         logit1 = merged(torch.from_numpy(TENSOR).unsqueeze(0).to(device))
-    merged.net.save_pretrained(C.OUT_DIR)
-    AutoFeatureExtractor.from_pretrained(C.SSL_MODEL).save_pretrained(C.OUT_DIR)
+    
     MODEL_DIR = "/kaggle/input/datasets/anismelki/merged/outputs/"
-    model = AutoModelForAudioClassification.from_pretrained(MODEL_DIR)
-    model.eval().to(device)
+    model_m = AutoModelForAudioClassification.from_pretrained(MODEL_DIR)
+    model_m.eval().to(device)
     fe = AutoFeatureExtractor.from_pretrained(MODEL_DIR)
     tensor = fe(TENSOR, sampling_rate = 16000,return_tensors="pt").input_values.to(device)
     print(tensor.shape)
     with torch.no_grad():
-      logit2 = model(input_values = tensor)
+      logit2 = model_m(input_values = tensor)
     print((logit1 - logit2.logits).abs().max().item())
 
 
