@@ -14,7 +14,8 @@ import config as C
 from data import ASVspoofDataset, eval_loaders, load_split
 from model import SpoofDetector, count_params
 from train import Trainer, set_seed
-from transformers import AutoFeatureExtractor
+from transformers import AutoFeatureExtractor,AutoModelForAudioClassification
+
 # ---------- checkpoint à évaluer : un nom de fichier (cherché dans /kaggle/input) ou un chemin ----------
 DEFAULT_CKPT = "best_model_lora_alpha_4_all_attn_ff.pt"
 SEARCH_ROOTS = ["/kaggle/input", "/kaggle/working", "/content"]
@@ -149,8 +150,24 @@ def main():
 
     model, lora = load_model(ckpt, exp_name, device)
     merged = model.merge_and_unload()
+    np.random.seed(C.SEED)
+    TENSOR = np.random.rand(MAX_LEN).astype(np.float32)
+    
+    with torch.no_grad():
+        merged.eval().to(device)
+        logit1 = merged(torch.from_numpy(TENSOR).unsqueeze(0).to(device))
     merged.net.save_pretrained(C.OUT_DIR)
     AutoFeatureExtractor.from_pretrained(C.SSL_MODEL).save_pretrained(C.OUT_DIR)
+    MODEL_DIR = "/kaggle/input/datasets/anismelki/merged/outputs/"
+    model = AutoModelForAudioClassification.from_pretrained(MODEL_DIR)
+    model.eval().to(device)
+    fe = AutoFeatureExtractor.from_pretrained(MODEL_DIR)
+    tensor = fe(TENSOR, sampling_rate = 16000,return_tensors="pt").input_values.to(device)
+    print(tensor.shape)
+    with torch.no_grad():
+      logit2 = model(input_values = tensor)
+    print((logit1 - logit2.logits).abs().max().item())
+
 
 
 if __name__ == "__main__":
