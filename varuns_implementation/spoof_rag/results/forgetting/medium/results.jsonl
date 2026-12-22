@@ -1,0 +1,105 @@
+{"method": "ae_knn_fusion", "bank": "new", "lambda_": 1.0, "tag": "ae_knn_fusion_new", "query": "la_eval", "eer": 3.2}
+{"method": "ae_knn_fusion", "bank": "new", "lambda_": 1.0, "tag": "ae_knn_fusion_new", "query": "test", "eer": 4.542}
+{"method": "ae_knn_fusion", "bank": "new", "lambda_": 1.0, "tag": "ae_knn_fusion_new", "query": "a5_val", "eer": 4.2}
+{"method": "ae_knn_fusion", "bank": "new+la19", "lambda_": 1.0, "tag": "ae_knn_fusion_new+la19", "query": "la_eval", "eer": 1.6}
+{"method": "ae_knn_fusion", "bank": "new+la19", "lambda_": 1.0, "tag": "ae_knn_fusion_new+la19", "query": "test", "eer": 4.7}
+{"method": "ae_knn_fusion", "bank": "new+la19", "lambda_": 1.0, "tag": "ae_knn_fusion_new+la19", "query": "a5_val", "eer": 3.524}
+{"method": "trainfree_knn", "bank": "new", "lambda_": 8.0, "tag": "trainfree_knn_new", "query": "la_eval", "eer": 3.297}
+{"method": "trainfree_knn", "bank": "new", "lambda_": 8.0, "tag": "trainfree_knn_new", "query": "test", "eer": 5.45}
+{"method": "trainfree_knn", "bank": "new", "lambda_": 8.0, "tag": "trainfree_knn_new", "query": "a5_val", "eer": 6.184}
+{"method": "trainfree_knn", "bank": "new+la19", "lambda_": 8.0, "tag": "trainfree_knn_new+la19", "query": "la_eval", "eer": 0.874}
+{"method": "trainfree_knn", "bank": "new+la19", "lambda_": 8.0, "tag": "trainfree_knn_new+la19", "query": "test", "eer": 5.5}
+{"method": "trainfree_knn", "bank": "new+la19", "lambda_": 8.0, "tag": "trainfree_knn_new+la19", "query": "a5_val", "eer": 5.785}
+{"method": "frozen_detector", "tag": "frozen", "query": "la_eval", "eer": 0.9}
+{"method": "frozen_detector", "tag": "frozen", "query": "test", "eer": 10.0}
+{"method": "frozen_detector", "tag": "frozen", "query": "a5_val", "eer": 11.867}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 0, "val_eer": 5.067, "val_hist": [6.915, 5.386, 5.067], "train_seconds": 93.5, "epoch": 3, "tag": "a5train_r12_s0", "query": "la_eval", "eer": 2.423}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 0, "val_eer": 5.067, "val_hist": [6.915, 5.386, 5.067], "train_seconds": 93.5, "epoch": 3, "tag": "a5train_r12_s0", "query": "test", "eer": 7.9}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 0, "val_eer": 5.067, "val_hist": [6.915, 5.386, 5.067], "train_seconds": 93.5, "epoch": 3, "tag": "a5train_r12_s0", "query": "a5_val", "eer": 5.067}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 0, "val_eer": 1.8, "val_hist": [2.793, 1.8, 2.128], "train_seconds": 93.5, "epoch": 2, "tag": "newonly_r12_s0", "query": "la_eval", "eer": 2.4}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 0, "val_eer": 1.8, "val_hist": [2.793, 1.8, 2.128], "train_seconds": 93.5, "epoch": 2, "tag": "newonly_r12_s0", "query": "test", "eer": 0.5}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 0, "val_eer": 1.8, "val_hist": [2.793, 1.8, 2.128], "train_seconds": 93.5, "epoch": 2, "tag": "newonly_r12_s0", "query": "a5_val", "eer": 1.8}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 0, "val_eer": 1.662, "val_hist": [2.194, 1.795, 1.662], "train_seconds": 93.6, "epoch": 3, "tag": "joint_r12_s0", "query": "la_eval", "eer": 2.822}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 0, "val_eer": 1.662, "val_hist": [2.194, 1.795, 1.662], "train_seconds": 93.6, "epoch": 3, "tag": "joint_r12_s0", "query": "test", "eer": 0.35}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 0, "val_eer": 1.662, "val_hist": [2.194, 1.795, 1.662], "train_seconds": 93.6, "epoch": 3, "tag": "joint_r12_s0", "query": "a5_val", "eer": 1.662}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 0, "val_eer": 1.533, "val_hist": [1.533, 1.596, 1.795], "train_seconds": 93.6, "epoch": 1, "tag": "sequential_r12_s0", "query": "la_eval", "eer": 3.447}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 0, "val_eer": 1.533, "val_hist": [1.533, 1.596, 1.795], "train_seconds": 93.6, "epoch": 1, "tag": "sequential_r12_s0", "query": "test", "eer": 0.467}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 0, "val_eer": 1.533, "val_hist": [1.533, 1.596, 1.795], "train_seconds": 93.6, "epoch": 1, "tag": "sequential_r12_s0", "query": "a5_val", "eer": 1.533}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 0, "val_eer": 1.662, "val_hist": [2.533, 1.662, 1.928], "train_seconds": 93.7, "epoch": 2, "tag": "replay_r12_s0", "query": "la_eval", "eer": 1.5}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 0, "val_eer": 1.662, "val_hist": [2.533, 1.662, 1.928], "train_seconds": 93.7, "epoch": 2, "tag": "replay_r12_s0", "query": "test", "eer": 0.6}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 0, "val_eer": 1.662, "val_hist": [2.533, 1.662, 1.928], "train_seconds": 93.7, "epoch": 2, "tag": "replay_r12_s0", "query": "a5_val", "eer": 1.662}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 1, "val_eer": 5.667, "val_hist": [6.184, 5.933, 5.667], "train_seconds": 93.6, "epoch": 3, "tag": "a5train_r12_s1", "query": "la_eval", "eer": 2.572}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 1, "val_eer": 5.667, "val_hist": [6.184, 5.933, 5.667], "train_seconds": 93.6, "epoch": 3, "tag": "a5train_r12_s1", "query": "test", "eer": 7.058}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 1, "val_eer": 5.667, "val_hist": [6.184, 5.933, 5.667], "train_seconds": 93.6, "epoch": 3, "tag": "a5train_r12_s1", "query": "a5_val", "eer": 5.667}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 1, "val_eer": 1.6, "val_hist": [2.394, 1.867, 1.6], "train_seconds": 93.6, "epoch": 3, "tag": "newonly_r12_s1", "query": "la_eval", "eer": 5.12}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 1, "val_eer": 1.6, "val_hist": [2.394, 1.867, 1.6], "train_seconds": 93.6, "epoch": 3, "tag": "newonly_r12_s1", "query": "test", "eer": 0.45}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 1, "val_eer": 1.6, "val_hist": [2.394, 1.867, 1.6], "train_seconds": 93.6, "epoch": 3, "tag": "newonly_r12_s1", "query": "a5_val", "eer": 1.6}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 1, "val_eer": 1.529, "val_hist": [2.133, 1.795, 1.529], "train_seconds": 93.7, "epoch": 3, "tag": "joint_r12_s1", "query": "la_eval", "eer": 3.0}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 1, "val_eer": 1.529, "val_hist": [2.133, 1.795, 1.529], "train_seconds": 93.7, "epoch": 3, "tag": "joint_r12_s1", "query": "test", "eer": 0.425}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 1, "val_eer": 1.529, "val_hist": [2.133, 1.795, 1.529], "train_seconds": 93.7, "epoch": 3, "tag": "joint_r12_s1", "query": "a5_val", "eer": 1.529}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 1, "val_eer": 1.862, "val_hist": [2.394, 1.995, 1.862], "train_seconds": 93.6, "epoch": 3, "tag": "sequential_r12_s1", "query": "la_eval", "eer": 4.321}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 1, "val_eer": 1.862, "val_hist": [2.394, 1.995, 1.862], "train_seconds": 93.6, "epoch": 3, "tag": "sequential_r12_s1", "query": "test", "eer": 0.375}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 1, "val_eer": 1.862, "val_hist": [2.394, 1.995, 1.862], "train_seconds": 93.6, "epoch": 3, "tag": "sequential_r12_s1", "query": "a5_val", "eer": 1.862}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 1, "val_eer": 1.729, "val_hist": [2.333, 1.795, 1.729], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r12_s1", "query": "la_eval", "eer": 3.521}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 1, "val_eer": 1.729, "val_hist": [2.333, 1.795, 1.729], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r12_s1", "query": "test", "eer": 0.475}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 1, "val_eer": 1.729, "val_hist": [2.333, 1.795, 1.729], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r12_s1", "query": "a5_val", "eer": 1.729}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 2, "val_eer": 4.122, "val_hist": [5.585, 5.0, 4.122], "train_seconds": 93.7, "epoch": 3, "tag": "a5train_r12_s2", "query": "la_eval", "eer": 3.397}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 2, "val_eer": 4.122, "val_hist": [5.585, 5.0, 4.122], "train_seconds": 93.7, "epoch": 3, "tag": "a5train_r12_s2", "query": "test", "eer": 6.592}
+{"method": "lora", "cond": "a5train", "rank": 12, "seed": 2, "val_eer": 4.122, "val_hist": [5.585, 5.0, 4.122], "train_seconds": 93.7, "epoch": 3, "tag": "a5train_r12_s2", "query": "a5_val", "eer": 4.122}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 2, "val_eer": 1.333, "val_hist": [2.261, 1.333, 1.596], "train_seconds": 93.7, "epoch": 2, "tag": "newonly_r12_s2", "query": "la_eval", "eer": 3.621}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 2, "val_eer": 1.333, "val_hist": [2.261, 1.333, 1.596], "train_seconds": 93.7, "epoch": 2, "tag": "newonly_r12_s2", "query": "test", "eer": 0.5}
+{"method": "lora", "cond": "newonly", "rank": 12, "seed": 2, "val_eer": 1.333, "val_hist": [2.261, 1.333, 1.596], "train_seconds": 93.7, "epoch": 2, "tag": "newonly_r12_s2", "query": "a5_val", "eer": 1.333}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 2, "val_eer": 1.463, "val_hist": [2.533, 1.529, 1.463], "train_seconds": 93.7, "epoch": 3, "tag": "joint_r12_s2", "query": "la_eval", "eer": 2.997}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 2, "val_eer": 1.463, "val_hist": [2.533, 1.529, 1.463], "train_seconds": 93.7, "epoch": 3, "tag": "joint_r12_s2", "query": "test", "eer": 0.325}
+{"method": "lora", "cond": "joint", "rank": 12, "seed": 2, "val_eer": 1.463, "val_hist": [2.533, 1.529, 1.463], "train_seconds": 93.7, "epoch": 3, "tag": "joint_r12_s2", "query": "a5_val", "eer": 1.463}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 2, "val_eer": 1.333, "val_hist": [1.729, 1.333, 1.396], "train_seconds": 94.0, "epoch": 2, "tag": "sequential_r12_s2", "query": "la_eval", "eer": 3.1}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 2, "val_eer": 1.333, "val_hist": [1.729, 1.333, 1.396], "train_seconds": 94.0, "epoch": 2, "tag": "sequential_r12_s2", "query": "test", "eer": 0.45}
+{"method": "lora", "cond": "sequential", "rank": 12, "seed": 2, "val_eer": 1.333, "val_hist": [1.729, 1.333, 1.396], "train_seconds": 94.0, "epoch": 2, "tag": "sequential_r12_s2", "query": "a5_val", "eer": 1.333}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 2, "val_eer": 1.6, "val_hist": [2.394, 1.6, 1.667], "train_seconds": 93.5, "epoch": 2, "tag": "replay_r12_s2", "query": "la_eval", "eer": 2.448}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 2, "val_eer": 1.6, "val_hist": [2.394, 1.6, 1.667], "train_seconds": 93.5, "epoch": 2, "tag": "replay_r12_s2", "query": "test", "eer": 0.525}
+{"method": "lora", "cond": "replay", "rank": 12, "seed": 2, "val_eer": 1.6, "val_hist": [2.394, 1.6, 1.667], "train_seconds": 93.5, "epoch": 2, "tag": "replay_r12_s2", "query": "a5_val", "eer": 1.6}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 0, "val_eer": 6.2, "val_hist": [6.715, 6.449, 6.2], "train_seconds": 93.8, "epoch": 3, "tag": "a5train_r3_s0", "query": "la_eval", "eer": 1.7}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 0, "val_eer": 6.2, "val_hist": [6.715, 6.449, 6.2], "train_seconds": 93.8, "epoch": 3, "tag": "a5train_r3_s0", "query": "test", "eer": 7.725}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 0, "val_eer": 6.2, "val_hist": [6.715, 6.449, 6.2], "train_seconds": 93.8, "epoch": 3, "tag": "a5train_r3_s0", "query": "a5_val", "eer": 6.2}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 0, "val_eer": 2.527, "val_hist": [3.457, 2.533, 2.527], "train_seconds": 93.8, "epoch": 3, "tag": "newonly_r3_s0", "query": "la_eval", "eer": 2.5}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 0, "val_eer": 2.527, "val_hist": [3.457, 2.533, 2.527], "train_seconds": 93.8, "epoch": 3, "tag": "newonly_r3_s0", "query": "test", "eer": 0.658}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 0, "val_eer": 2.527, "val_hist": [3.457, 2.533, 2.527], "train_seconds": 93.8, "epoch": 3, "tag": "newonly_r3_s0", "query": "a5_val", "eer": 2.527}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 0, "val_eer": 2.2, "val_hist": [3.333, 2.2, 2.267], "train_seconds": 93.7, "epoch": 2, "tag": "joint_r3_s0", "query": "la_eval", "eer": 2.0}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 0, "val_eer": 2.2, "val_hist": [3.333, 2.2, 2.267], "train_seconds": 93.7, "epoch": 2, "tag": "joint_r3_s0", "query": "test", "eer": 0.708}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 0, "val_eer": 2.2, "val_hist": [3.333, 2.2, 2.267], "train_seconds": 93.7, "epoch": 2, "tag": "joint_r3_s0", "query": "a5_val", "eer": 2.2}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 0, "val_eer": 1.733, "val_hist": [2.467, 1.867, 1.733], "train_seconds": 93.8, "epoch": 3, "tag": "sequential_r3_s0", "query": "la_eval", "eer": 3.921}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 0, "val_eer": 1.733, "val_hist": [2.467, 1.867, 1.733], "train_seconds": 93.8, "epoch": 3, "tag": "sequential_r3_s0", "query": "test", "eer": 0.483}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 0, "val_eer": 1.733, "val_hist": [2.467, 1.867, 1.733], "train_seconds": 93.8, "epoch": 3, "tag": "sequential_r3_s0", "query": "a5_val", "eer": 1.733}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 0, "val_eer": 2.467, "val_hist": [3.333, 2.593, 2.467], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r3_s0", "query": "la_eval", "eer": 1.623}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 0, "val_eer": 2.467, "val_hist": [3.333, 2.593, 2.467], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r3_s0", "query": "test", "eer": 0.792}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 0, "val_eer": 2.467, "val_hist": [3.333, 2.593, 2.467], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r3_s0", "query": "a5_val", "eer": 2.467}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 1, "val_eer": 5.386, "val_hist": [6.117, 5.585, 5.386], "train_seconds": 93.7, "epoch": 3, "tag": "a5train_r3_s1", "query": "la_eval", "eer": 2.572}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 1, "val_eer": 5.386, "val_hist": [6.117, 5.585, 5.386], "train_seconds": 93.7, "epoch": 3, "tag": "a5train_r3_s1", "query": "test", "eer": 6.875}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 1, "val_eer": 5.386, "val_hist": [6.117, 5.585, 5.386], "train_seconds": 93.7, "epoch": 3, "tag": "a5train_r3_s1", "query": "a5_val", "eer": 5.386}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 1, "val_eer": 2.261, "val_hist": [4.067, 2.394, 2.261], "train_seconds": 93.7, "epoch": 3, "tag": "newonly_r3_s1", "query": "la_eval", "eer": 2.872}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 1, "val_eer": 2.261, "val_hist": [4.067, 2.394, 2.261], "train_seconds": 93.7, "epoch": 3, "tag": "newonly_r3_s1", "query": "test", "eer": 0.708}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 1, "val_eer": 2.261, "val_hist": [4.067, 2.394, 2.261], "train_seconds": 93.7, "epoch": 3, "tag": "newonly_r3_s1", "query": "a5_val", "eer": 2.261}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 1, "val_eer": 1.928, "val_hist": [3.457, 2.267, 1.928], "train_seconds": 93.6, "epoch": 3, "tag": "joint_r3_s1", "query": "la_eval", "eer": 2.2}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 1, "val_eer": 1.928, "val_hist": [3.457, 2.267, 1.928], "train_seconds": 93.6, "epoch": 3, "tag": "joint_r3_s1", "query": "test", "eer": 0.675}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 1, "val_eer": 1.928, "val_hist": [3.457, 2.267, 1.928], "train_seconds": 93.6, "epoch": 3, "tag": "joint_r3_s1", "query": "a5_val", "eer": 1.928}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 1, "val_eer": 1.933, "val_hist": [2.66, 2.128, 1.933], "train_seconds": 93.6, "epoch": 3, "tag": "sequential_r3_s1", "query": "la_eval", "eer": 4.0}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 1, "val_eer": 1.933, "val_hist": [2.66, 2.128, 1.933], "train_seconds": 93.6, "epoch": 3, "tag": "sequential_r3_s1", "query": "test", "eer": 0.5}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 1, "val_eer": 1.933, "val_hist": [2.66, 2.128, 1.933], "train_seconds": 93.6, "epoch": 3, "tag": "sequential_r3_s1", "query": "a5_val", "eer": 1.933}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 1, "val_eer": 2.4, "val_hist": [3.191, 2.46, 2.4], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r3_s1", "query": "la_eval", "eer": 2.2}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 1, "val_eer": 2.4, "val_hist": [3.191, 2.46, 2.4], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r3_s1", "query": "test", "eer": 0.85}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 1, "val_eer": 2.4, "val_hist": [3.191, 2.46, 2.4], "train_seconds": 93.6, "epoch": 3, "tag": "replay_r3_s1", "query": "a5_val", "eer": 2.4}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 2, "val_eer": 5.718, "val_hist": [6.8, 5.785, 5.718], "train_seconds": 93.8, "epoch": 3, "tag": "a5train_r3_s2", "query": "la_eval", "eer": 2.323}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 2, "val_eer": 5.718, "val_hist": [6.8, 5.785, 5.718], "train_seconds": 93.8, "epoch": 3, "tag": "a5train_r3_s2", "query": "test", "eer": 6.908}
+{"method": "lora", "cond": "a5train", "rank": 3, "seed": 2, "val_eer": 5.718, "val_hist": [6.8, 5.785, 5.718], "train_seconds": 93.8, "epoch": 3, "tag": "a5train_r3_s2", "query": "a5_val", "eer": 5.718}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 2, "val_eer": 1.867, "val_hist": [2.726, 1.867, 1.928], "train_seconds": 93.8, "epoch": 2, "tag": "newonly_r3_s2", "query": "la_eval", "eer": 2.423}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 2, "val_eer": 1.867, "val_hist": [2.726, 1.867, 1.928], "train_seconds": 93.8, "epoch": 2, "tag": "newonly_r3_s2", "query": "test", "eer": 0.9}
+{"method": "lora", "cond": "newonly", "rank": 3, "seed": 2, "val_eer": 1.867, "val_hist": [2.726, 1.867, 1.928], "train_seconds": 93.8, "epoch": 2, "tag": "newonly_r3_s2", "query": "a5_val", "eer": 1.867}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 2, "val_eer": 1.667, "val_hist": [2.533, 1.862, 1.667], "train_seconds": 93.8, "epoch": 3, "tag": "joint_r3_s2", "query": "la_eval", "eer": 2.1}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 2, "val_eer": 1.667, "val_hist": [2.533, 1.862, 1.667], "train_seconds": 93.8, "epoch": 3, "tag": "joint_r3_s2", "query": "test", "eer": 0.683}
+{"method": "lora", "cond": "joint", "rank": 3, "seed": 2, "val_eer": 1.667, "val_hist": [2.533, 1.862, 1.667], "train_seconds": 93.8, "epoch": 3, "tag": "joint_r3_s2", "query": "a5_val", "eer": 1.667}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 2, "val_eer": 1.933, "val_hist": [2.4, 1.933, 2.128], "train_seconds": 93.7, "epoch": 2, "tag": "sequential_r3_s2", "query": "la_eval", "eer": 2.897}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 2, "val_eer": 1.933, "val_hist": [2.4, 1.933, 2.128], "train_seconds": 93.7, "epoch": 2, "tag": "sequential_r3_s2", "query": "test", "eer": 0.55}
+{"method": "lora", "cond": "sequential", "rank": 3, "seed": 2, "val_eer": 1.933, "val_hist": [2.4, 1.933, 2.128], "train_seconds": 93.7, "epoch": 2, "tag": "sequential_r3_s2", "query": "a5_val", "eer": 1.933}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 2, "val_eer": 2.194, "val_hist": [3.723, 2.394, 2.194], "train_seconds": 93.7, "epoch": 3, "tag": "replay_r3_s2", "query": "la_eval", "eer": 2.173}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 2, "val_eer": 2.194, "val_hist": [3.723, 2.394, 2.194], "train_seconds": 93.7, "epoch": 3, "tag": "replay_r3_s2", "query": "test", "eer": 0.85}
+{"method": "lora", "cond": "replay", "rank": 3, "seed": 2, "val_eer": 2.194, "val_hist": [3.723, 2.394, 2.194], "train_seconds": 93.7, "epoch": 3, "tag": "replay_r3_s2", "query": "a5_val", "eer": 2.194}

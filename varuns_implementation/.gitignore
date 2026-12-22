@@ -15,3 +15,15 @@ data/raw/
 models/pretrained/
 runs/**/*.pt
 runs/**/*.safetensors
+runs/**/*.tmp
+runs/**/process.json
+runs/lora_smoke/
+models/kwt_upstream/
+models/kwt1/
+runs/kwt1_seed42/features/
+# Archived experiment scripts (kept locally, replaced by spoof_rag/spoofrag) and large experiment outputs.
+/legacy/
+runs/**/*.npy
+runs/**/*.npz
+runs/**/H.npy
+runs/spoof_rag/
