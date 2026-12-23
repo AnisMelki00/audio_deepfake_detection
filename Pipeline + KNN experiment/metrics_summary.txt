@@ -1,0 +1,12 @@
+{
+  "n_clips": 11378,
+  "n_bonafide": 2480,
+  "n_spoof": 8898,
+  "eer_percent": 4.437341845576028,
+  "threshold": -12.129892,
+  "accuracy_at_eer_threshold_percent": 95.56161012480226,
+  "eer_ci95_percent": [
+    4.051490973329343,
+    4.916488180541743
+  ]
+}
