@@ -6,7 +6,9 @@ models       autoencoder, cross-attention branch, LoRA, in-context LoRA
 retrieval    nearest neighbours, kNN score, score fusion
 train        training loops
 experiments  the experiment drivers
+noisy        XLS-R detector and the noisy-input experiment
 results      tables and figures for the notebooks
+download     datasets and detector checkpoint
 """
 import sys
 from pathlib import Path
